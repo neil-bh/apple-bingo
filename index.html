@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>🍎 Surprise & Shine · Apple Event Bingo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-    <!-- ─── GoatCounter Analytics (free, privacy‑friendly) ─── -->
-    <!-- Your GoatCounter code is already correct. No footer link is required. -->
+    <title>🍎 Surprise &amp; Shine · Apple Event Bingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;display=swap" rel="stylesheet" />
     <script data-goatcounter="https://apple-bingo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <style>
         /* ──────────── RESET & BASE ──────────── */
@@ -1149,6 +1147,32 @@
             box-shadow: none !important;
         }
 
+        /* ──────────── SHARE BUTTON (main page) ──────────── */
+        .share-page-btn {
+            background: #007AFF;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 30px rgba(0, 122, 255, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .share-page-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 122, 255, 0.25);
+        }
+        .share-page-btn:active {
+            transform: scale(0.96);
+        }
+
         /* ──────────── OVERLAYS ──────────── */
         .overlay {
             position: absolute;
@@ -1707,7 +1731,6 @@
         <!-- ─── HEADER ─── -->
         <header class="header">
             <div class="logo-area">
-                <!-- Apple SVG logo -->
                 <svg class="logo-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z"/>
                 </svg>
@@ -1821,6 +1844,7 @@
             <button class="btn gold" id="shareBtn">📤 Share Results</button>
             <button class="btn" id="resetBtn">🔄 New Card</button>
             <button class="btn" id="resetAllBtn">🔄 Reset All</button>
+            <button class="share-page-btn" id="sharePageBtn">🔗 Share this game</button>
         </div>
 
         <!-- ─── SOCIAL LINKS with logos ─── -->
@@ -2016,6 +2040,7 @@
         const liveStatusCard = $('liveStatusCard');
         const easterEggOverlay = $('easterEggOverlay');
         const easterEggDismiss = $('easterEggDismiss');
+        const sharePageBtn = $('sharePageBtn');
 
         const step1Circle = $('step1Circle');
         const step2Circle = $('step2Circle');
@@ -2220,8 +2245,6 @@
                         label.textContent = 'Free Space';
                         content.appendChild(label);
 
-                        // No counter displayed - completely hidden
-
                         div.appendChild(content);
 
                         // Easter egg click handler (no counter, subtle feedback)
@@ -2230,7 +2253,6 @@
                             if (state.phase === 'pre' || state.phase === 'live') {
                                 state.appleClickCount++;
 
-                                // Subtle visual feedback: rumble + gentle flash
                                 const svgEl = div.querySelector('.free-apple-svg');
                                 if (svgEl) {
                                     svgEl.classList.remove('rumble');
@@ -2241,7 +2263,6 @@
                                 void div.offsetWidth;
                                 div.classList.add('flash');
 
-                                // Subtle color shift on the apple
                                 if (svgEl) {
                                     const brightness = 0.5 + (state.appleClickCount / 20);
                                     const color = `hsl(210, 30%, ${Math.min(65, 40 + state.appleClickCount * 2)}%)`;
@@ -2890,6 +2911,7 @@
             const w = 800,
                 h = 800;
 
+            // Background
             const grad = ctx.createRadialGradient(300, 200, 100, 500, 400, 600);
             grad.addColorStop(0, '#e6f2ff');
             grad.addColorStop(0.4, '#d0e8ff');
@@ -2904,6 +2926,7 @@
             ctx.fillStyle = glow;
             ctx.fillRect(0, 0, w, h);
 
+            // Card background
             ctx.shadowColor = 'rgba(0,0,0,0.04)';
             ctx.shadowBlur = 40;
             ctx.beginPath();
@@ -2915,15 +2938,23 @@
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
+            // ─── TITLE ───
             ctx.fillStyle = '#003d7a';
-            ctx.font = '700 44px "Inter", sans-serif';
+            ctx.font = '700 48px "Inter", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('🍎 Surprise & Shine', w / 2, 90);
+            ctx.fillText('🍎 Surprise & Shine', w / 2, 95);
 
             ctx.fillStyle = '#5a7b9a';
-            ctx.font = '500 18px "Inter", sans-serif';
-            ctx.fillText('Apple Event Bingo · 2026', w / 2, 125);
+            ctx.font = '500 20px "Inter", sans-serif';
+            ctx.fillText('Apple Event Bingo · 2026', w / 2, 135);
 
+            // ─── CONTEXT LINE ───
+            ctx.fillStyle = '#1e2b3a';
+            ctx.font = '500 17px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('24 predictions · Live event companion · Bingo fun!', w / 2, 175);
+
+            // ─── STATS (larger) ───
             const stats = [
                 { label: 'Bingo Lines', value: data.bingoCount, color: '#b06a00' },
                 { label: 'Hits', value: `${data.announced}/${data.total}`, color: '#1f8b3a' },
@@ -2936,9 +2967,9 @@
             const cols = 3,
                 rows = 2;
             const boxW = 190,
-                boxH = 85;
+                boxH = 90;
             const startX = (w - (cols * boxW + (cols - 1) * 24)) / 2;
-            const startY = 175;
+            const startY = 205;
             const gapX = 24,
                 gapY = 24;
 
@@ -2957,37 +2988,40 @@
                 ctx.shadowBlur = 0;
 
                 ctx.fillStyle = s.color;
-                ctx.font = '700 36px "Inter", sans-serif';
+                ctx.font = '700 38px "Inter", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(s.value, cx + boxW / 2, cy + 44);
+                ctx.fillText(s.value, cx + boxW / 2, cy + 48);
 
                 ctx.fillStyle = '#5a7b9a';
-                ctx.font = '500 13px "Inter", sans-serif';
-                ctx.fillText(s.label, cx + boxW / 2, cy + 68);
+                ctx.font = '500 14px "Inter", sans-serif';
+                ctx.fillText(s.label, cx + boxW / 2, cy + 74);
             });
 
+            // ─── BEST CALL & RIDICULOUS HIT ───
             ctx.textAlign = 'left';
             ctx.fillStyle = '#1e2b3a';
-            ctx.font = '500 17px "Inter", sans-serif';
-            const bestText = `🏆 Best call: ${data.bestCall} ${data.bestConf ? '('+data.bestConf+')' : ''}`;
-            ctx.fillText(bestText, 50, 465);
+            ctx.font = '500 18px "Inter", sans-serif';
+            ctx.fillText(`🏆 Best call: ${data.bestCall} ${data.bestConf ? '('+data.bestConf+')' : ''}`, 50, 510);
 
             if (data.ridHit !== '—') {
                 ctx.fillStyle = '#007AFF';
-                ctx.font = '500 17px "Inter", sans-serif';
-                ctx.fillText(`🤯 Ridiculous hit: ${data.ridHit}`, 50, 500);
+                ctx.font = '500 18px "Inter", sans-serif';
+                ctx.fillText(`🤯 Ridiculous hit: ${data.ridHit}`, 50, 548);
             }
 
+            // ─── CLICHÉS & FIRST BINGO ───
             ctx.fillStyle = '#5a7b9a';
-            ctx.font = '500 15px "Inter", sans-serif';
+            ctx.font = '500 16px "Inter", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`🎬 Clichés: ${data.questDone}/${data.totalQuests}  ·  ⏱️ First Bingo: ${data.firstBingo}`, w / 2, 560);
+            ctx.fillText(`🎬 Clichés: ${data.questDone}/${data.totalQuests}  ·  ⏱️ First Bingo: ${data.firstBingo}`, w / 2, 600);
 
-            ctx.fillStyle = '#2a4a6a';
-            ctx.font = '500 14px "Inter", sans-serif';
+            // ─── URL ───
+            ctx.fillStyle = '#007AFF';
+            ctx.font = '500 16px "Inter", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Predictions locked · 24 items · Live event companion', w / 2, 595);
+            ctx.fillText('🔗 Play at: neil-bh.github.io/apple-bingo', w / 2, 640);
 
+            // ─── ATTRIBUTION ───
             ctx.fillStyle = '#8ab0d0';
             ctx.font = '500 13px "Inter", sans-serif';
             ctx.textAlign = 'center';
@@ -3013,7 +3047,10 @@
                 `Best call: ${d.bestCall} ${d.bestConf ? '('+d.bestConf+')' : ''}`,
                 d.ridHit !== '—' ? `🤯 Ridiculous hit: ${d.ridHit}` : '',
                 '',
-                '✨ Made by Neil Bourne-Harris',
+                '✨ Play now: neil-bh.github.io/apple-bingo',
+                '🔗 Share it with your Apple community!',
+                '',
+                'Made by Neil Bourne-Harris',
                 '🔗 linkedin.com/in/itneil',
                 '🔗 github.com/neil-bh',
             ].filter(Boolean).join('\n');
@@ -3048,6 +3085,7 @@
                 }
             }
 
+            // Fallback: download image + copy text
             const link = document.createElement('a');
             link.download = 'apple-bingo-results.png';
             link.href = canvas.toDataURL('image/png');
@@ -3066,6 +3104,40 @@
                 showToast('📋 Results copied to clipboard!');
             }
         }
+
+        // ─── SHARE PAGE BUTTON ──────────────────────────────────────────
+
+        async function sharePage() {
+            const url = 'https://neil-bh.github.io/apple-bingo/';
+            const title = '🍎 Surprise & Shine · Apple Event Bingo';
+            const text = 'Play Apple Event Bingo while watching the keynote! 🎯 24 predictions, live marking, and shareable results.';
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: title,
+                        text: text + '\n\n' + url,
+                        url: url,
+                    });
+                    return;
+                } catch (e) {
+                    console.log('Share cancelled or failed:', e);
+                }
+            }
+
+            // Fallback: copy URL
+            try {
+                await navigator.clipboard.writeText(url + '\n\n' + text);
+                showToast('🔗 Link copied to clipboard!');
+            } catch (e) {
+                // Ultra-fallback: prompt
+                prompt('Copy this link to share:', url);
+            }
+        }
+
+        sharePageBtn.addEventListener('click', sharePage);
+
+        // ─── TOAST ──────────────────────────────────────────────────────
 
         function showToast(message) {
             const toast = document.createElement('div');
