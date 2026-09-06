@@ -3,7 +3,29 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>🍎 Surprise &amp; Shine · Apple Event Bingo</title>
+    
+    <!-- ─── PRIMARY META TAGS ─── -->
+    <title>Surprise & Shine · Apple Event Bingo</title>
+    <meta name="title" content="Surprise & Shine · Apple Event Bingo" />
+    <meta name="description" content="Play Apple Event Bingo while watching the keynote! 24 predictions, live marking, and shareable results." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23007AFF' d='M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z'/></svg>" />
+
+    <!-- ─── OPEN GRAPH / FACEBOOK ─── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://neil-bh.github.io/apple-bingo/" />
+    <meta property="og:title" content="Surprise & Shine · Apple Event Bingo" />
+    <meta property="og:description" content="Play Apple Event Bingo while watching the keynote! 24 predictions, live marking, and shareable results." />
+    <!-- ⚠️ UPLOAD apple-bingo-preview.png (800x800) to your repo root, or change the URL below -->
+    <meta property="og:image" content="https://neil-bh.github.io/apple-bingo/apple-bingo-preview.png" />
+
+    <!-- ─── TWITTER ─── -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://neil-bh.github.io/apple-bingo/" />
+    <meta property="twitter:title" content="Surprise & Shine · Apple Event Bingo" />
+    <meta property="twitter:description" content="Play Apple Event Bingo while watching the keynote! 24 predictions, live marking, and shareable results." />
+    <!-- ⚠️ UPLOAD apple-bingo-preview.png (800x800) to your repo root, or change the URL below -->
+    <meta property="twitter:image" content="https://neil-bh.github.io/apple-bingo/apple-bingo-preview.png" />
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;display=swap" rel="stylesheet" />
     <script data-goatcounter="https://apple-bingo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <style>
@@ -18,7 +40,7 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             padding: 20px;
             background: radial-gradient(ellipse at 30% 20%, #e6f2ff 0%, #b0d4f0 40%, #7ab0e0 100%);
             background-attachment: fixed;
@@ -70,12 +92,97 @@
             z-index: 0;
         }
 
+        /* ──────────── EVENT BANNER ──────────── */
+        .event-banner {
+            background: linear-gradient(135deg, #003d7a, #007AFF);
+            border-radius: 24px;
+            padding: 20px 28px;
+            margin-bottom: 24px;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 8px 30px rgba(0, 122, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .event-banner .banner-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .event-banner .banner-date {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .event-banner .banner-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 40px;
+            font-size: 13px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+        .event-banner .banner-details .label {
+            font-weight: 600;
+            opacity: 1;
+        }
+        .event-banner .banner-details .time-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+        .event-banner .banner-details .time-block span {
+            white-space: nowrap;
+        }
+        .event-banner .banner-details .watch-links a {
+            color: #fff;
+            text-decoration: underline;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+        .event-banner .banner-details .watch-links a:hover {
+            opacity: 1;
+        }
+        @media (max-width: 700px) {
+            .event-banner {
+                padding: 16px 18px;
+                border-radius: 18px;
+            }
+            .event-banner .banner-title {
+                font-size: 17px;
+            }
+            .event-banner .banner-date {
+                font-size: 12px;
+            }
+            .event-banner .banner-details {
+                font-size: 12px;
+                gap: 10px;
+                flex-direction: column;
+            }
+            .event-banner .banner-details .time-block {
+                gap: 2px 12px;
+            }
+        }
+        @media (max-width: 400px) {
+            .event-banner .banner-title {
+                font-size: 15px;
+            }
+            .event-banner .banner-details {
+                font-size: 11px;
+            }
+        }
+
         /* ──────────── STEP INDICATOR ──────────── */
         .step-indicator {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             padding: 0 8px;
             position: relative;
             z-index: 2;
@@ -130,14 +237,6 @@
             flex: 0 0 40px;
             background: rgba(0, 122, 255, 0.15);
             margin: 0 6px;
-        }
-        @media (max-width: 700px) {
-            .step-item .step-label {
-                display: none;
-            }
-            .step-connector {
-                flex: 0 0 20px;
-            }
         }
 
         /* ──────────── HEADER ──────────── */
@@ -280,6 +379,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.8s ease;
+            padding: 20px;
         }
         .celebration-overlay.show {
             opacity: 1;
@@ -334,10 +434,6 @@
             font-family: inherit;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
         }
-        .celebration-content .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-        }
 
         /* ──────────── PRE-GAME PROMPT ──────────── */
         .pre-game-prompt {
@@ -362,6 +458,7 @@
             font-weight: 500;
             font-size: 14px;
             color: #1e2b3a;
+            flex-wrap: wrap;
         }
         .pre-game-prompt .message .highlight {
             color: #007AFF;
@@ -455,50 +552,6 @@
             position: relative;
             z-index: 2;
         }
-        @media (max-width: 820px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            .app {
-                padding: 20px 16px 28px;
-                border-radius: 40px;
-            }
-            .pre-game-prompt {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-            }
-            .pre-game-prompt .progress-wrap {
-                justify-content: center;
-            }
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-            .header-right {
-                width: 100%;
-                justify-content: space-between;
-            }
-        }
-        @media (max-width: 480px) {
-            .title {
-                font-size: 18px;
-            }
-            .timer-badge {
-                font-size: 12px;
-                padding: 4px 14px;
-            }
-            .pre-game-prompt .progress-bar-bg {
-                width: 100px;
-            }
-            .step-item .circle {
-                width: 32px;
-                height: 32px;
-                font-size: 13px;
-            }
-        }
 
         /* ──────────── BINGO BOARD ──────────── */
         .board-section {
@@ -571,6 +624,31 @@
             word-break: break-word;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
+        .cell .label {
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.2;
+            padding: 0 2px;
+            transition: opacity 0.2s ease, color 0.2s;
+            pointer-events: none;
+            color: #1e2b3a;
+        }
+        .cell .badge {
+            font-size: 8px;
+            margin-top: 4px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            pointer-events: none;
+        }
+        .cell .badge.show {
+            opacity: 1;
+        }
+        .cell:active {
+            transform: scale(0.94);
+        }
+
         .cell .label,
         .cell .badge,
         .cell .conf-indicator {
@@ -594,11 +672,8 @@
         .cell.revealed .badge.show {
             opacity: 1;
         }
-        .cell:active {
-            transform: scale(0.94);
-        }
 
-        /* ─── Free space with Apple logo + "Free Space" label (dimmed, no counter) ─── */
+        /* ─── Free space ─── */
         .cell.free {
             background: rgba(0, 122, 255, 0.03);
             border-color: rgba(0, 122, 255, 0.06);
@@ -1147,7 +1222,7 @@
             box-shadow: none !important;
         }
 
-        /* ──────────── SHARE BUTTON (main page) ──────────── */
+        /* ─── SHARE PAGE BUTTON ─── */
         .share-page-btn {
             background: #007AFF;
             color: #fff;
@@ -1155,7 +1230,7 @@
             padding: 12px 28px;
             border-radius: 60px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             cursor: pointer;
             transition: all 0.2s ease;
             font-family: inherit;
@@ -1230,7 +1305,7 @@
             margin-top: 28px;
         }
 
-        /* ─── RESULTS MODAL (compact, no scroll) ─── */
+        /* ─── RESULTS MODAL ─── */
         .results-modal {
             position: absolute;
             inset: 0;
@@ -1386,110 +1461,6 @@
             z-index: 100;
         }
 
-        /* ──────────── RESPONSIVE ──────────── */
-        @media (max-width: 500px) {
-            .cell {
-                min-height: 54px;
-                font-size: 9px;
-                border-radius: 14px;
-                padding: 4px 2px;
-            }
-            .cell .label {
-                font-size: 8px;
-            }
-            .bingo-grid {
-                gap: 5px;
-            }
-            .overlay .big {
-                font-size: 48px;
-            }
-            .results-grid {
-                gap: 4px;
-            }
-            .results-grid .r-item .num {
-                font-size: 16px;
-            }
-            .btn {
-                padding: 10px 18px;
-                font-size: 12px;
-            }
-            .cliches-scroll {
-                max-height: 80px;
-            }
-            .cliche-item {
-                font-size: 10px;
-                padding: 4px 12px;
-            }
-            .detail-panel {
-                min-height: 120px;
-            }
-            .free-apple-svg {
-                width: 24px;
-                height: 24px;
-            }
-            .cell.free .free-label {
-                font-size: 7px;
-            }
-            .celebration-content h1 {
-                font-size: 32px;
-            }
-            .celebration-content .emoji-big {
-                font-size: 56px;
-            }
-            .results-detail {
-                grid-template-columns: 1fr;
-            }
-            .results-modal {
-                padding: 20px 16px 24px;
-            }
-            .results-content h2 {
-                font-size: 18px;
-            }
-        }
-        @media (max-width: 400px) {
-            .cell {
-                min-height: 44px;
-                font-size: 7px;
-                border-radius: 10px;
-            }
-            .cell .label {
-                font-size: 7px;
-            }
-            .bingo-grid {
-                gap: 3px;
-            }
-            .app {
-                padding: 12px 10px 16px;
-                border-radius: 32px;
-            }
-            .title {
-                font-size: 16px;
-            }
-            .pre-game-prompt .progress-bar-bg {
-                width: 80px;
-            }
-            .free-apple-svg {
-                width: 20px;
-                height: 20px;
-            }
-            .cell.free .free-label {
-                font-size: 6px;
-            }
-        }
-        .fade-in {
-            animation: fadeIn 0.4s ease;
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         /* ──────────── SHARE CANVAS ──────────── */
         #shareCanvas {
             position: absolute;
@@ -1521,7 +1492,7 @@
             animation: sparkle 0.8s ease-in-out 3;
         }
 
-        /* ──────────── SOCIAL LINKS with logos ──────────── */
+        /* ──────────── SOCIAL LINKS ──────────── */
         .social-links {
             display: flex;
             justify-content: center;
@@ -1562,7 +1533,7 @@
             fill: currentColor;
         }
 
-        /* ──────────── EASTER EGG (About This Mac) ──────────── */
+        /* ──────────── EASTER EGG ──────────── */
         .easter-egg-overlay {
             position: fixed;
             inset: 0;
@@ -1576,6 +1547,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.4s ease;
+            padding: 20px;
         }
         .easter-egg-overlay.show {
             opacity: 1;
@@ -1675,6 +1647,297 @@
             color: #5a7b9a;
             text-decoration: underline;
         }
+
+        /* ──────────── RESPONSIVE ──────────── */
+        @media (max-width: 820px) {
+            .app {
+                padding: 20px 16px 28px;
+                border-radius: 40px;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            /* Step labels visible on tablets */
+            .step-item .step-label {
+                font-size: 11px;
+            }
+            .step-item .step-label small {
+                font-size: 10px;
+            }
+            .step-connector {
+                flex: 0 0 20px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .pre-game-prompt {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .pre-game-prompt .progress-wrap {
+                justify-content: center;
+            }
+            .bingo-grid {
+                max-width: 440px;
+                gap: 6px;
+            }
+            .cell {
+                min-height: 64px;
+                font-size: 10px;
+                padding: 6px 3px;
+                border-radius: 14px;
+            }
+            .cell .label {
+                font-size: 9px;
+            }
+            .cell .badge {
+                font-size: 7px;
+            }
+            .free-apple-svg {
+                width: 26px;
+                height: 26px;
+            }
+            .detail-panel {
+                min-height: 140px;
+            }
+            .detail-panel .detail-content {
+                max-height: 160px;
+            }
+            .results-modal {
+                border-radius: 40px;
+                padding: 24px 18px 28px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .app {
+                padding: 14px 12px 20px;
+                border-radius: 32px;
+            }
+            .title {
+                font-size: 18px;
+            }
+            .timer-badge {
+                font-size: 12px;
+                padding: 4px 14px;
+            }
+            .phase-badge {
+                font-size: 9px;
+                padding: 4px 12px;
+            }
+            .pre-game-prompt {
+                padding: 12px 14px;
+                border-radius: 18px;
+            }
+            .pre-game-prompt .message {
+                font-size: 12px;
+                justify-content: center;
+            }
+            .pre-game-prompt .progress-bar-bg {
+                width: 100px;
+            }
+            .btn-lock {
+                font-size: 12px;
+                padding: 8px 18px;
+            }
+            .bingo-grid {
+                max-width: 100%;
+                gap: 4px;
+            }
+            .cell {
+                min-height: 52px;
+                font-size: 8px;
+                padding: 4px 2px;
+                border-radius: 12px;
+            }
+            .cell .label {
+                font-size: 7.5px;
+            }
+            .cell .badge {
+                font-size: 6px;
+                margin-top: 2px;
+            }
+            .cell .conf-indicator {
+                font-size: 8px;
+                top: 2px;
+                right: 4px;
+            }
+            .free-apple-svg {
+                width: 20px;
+                height: 20px;
+            }
+            .cell.free .free-label {
+                font-size: 6px;
+            }
+            .board-header h2 {
+                font-size: 13px;
+            }
+            .board-header .stats {
+                font-size: 10px;
+                gap: 8px;
+            }
+            .board-header .stats span {
+                padding: 2px 10px;
+            }
+            .btn {
+                font-size: 11px;
+                padding: 10px 16px;
+            }
+            .share-page-btn {
+                font-size: 11px;
+                padding: 10px 16px;
+            }
+            .detail-panel {
+                min-height: 110px;
+                padding: 14px 14px;
+                border-radius: 20px;
+            }
+            .detail-panel .detail-content {
+                font-size: 12px;
+                max-height: 120px;
+            }
+            .detail-panel .detail-content .detail-title {
+                font-size: 13px;
+            }
+            .detail-panel .detail-content .detail-text {
+                font-size: 12px;
+            }
+            .panel-card {
+                padding: 12px 14px;
+                border-radius: 20px;
+            }
+            .stat-row {
+                font-size: 12px;
+                padding: 3px 0;
+            }
+            .stat-row .label {
+                font-size: 11px;
+            }
+            .stat-row .value {
+                font-size: 12px;
+            }
+            .cliches-section .header-cliches h3 {
+                font-size: 12px;
+            }
+            .cliche-item {
+                font-size: 10px;
+                padding: 4px 12px;
+            }
+            .social-links {
+                font-size: 11px;
+                gap: 4px;
+            }
+            .social-links .icon {
+                width: 14px;
+                height: 14px;
+            }
+            .overlay .big {
+                font-size: 48px;
+            }
+            .overlay .sub {
+                font-size: 16px;
+            }
+            .overlay .detail {
+                font-size: 12px;
+            }
+            .results-grid .r-item .num {
+                font-size: 16px;
+            }
+            .results-detail {
+                grid-template-columns: 1fr;
+                gap: 1px 0;
+            }
+            .results-modal {
+                padding: 20px 14px 24px;
+                border-radius: 32px;
+            }
+            .results-content h2 {
+                font-size: 18px;
+            }
+            .celebration-content h1 {
+                font-size: 32px;
+            }
+            .celebration-content .emoji-big {
+                font-size: 56px;
+            }
+            .celebration-content p {
+                font-size: 15px;
+            }
+            /* Hide subtext on very small screens to save space */
+            .step-item .step-label small {
+                display: none;
+            }
+            .step-item .step-label {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .app {
+                padding: 10px 8px 16px;
+                border-radius: 24px;
+            }
+            .cell {
+                min-height: 44px;
+                font-size: 7px;
+                padding: 3px 1px;
+                border-radius: 10px;
+            }
+            .cell .label {
+                font-size: 6.5px;
+            }
+            .cell .badge {
+                font-size: 5px;
+                margin-top: 1px;
+            }
+            .free-apple-svg {
+                width: 16px;
+                height: 16px;
+            }
+            .cell.free .free-label {
+                font-size: 5px;
+            }
+            .bingo-grid {
+                gap: 3px;
+            }
+            .pre-game-prompt .progress-bar-bg {
+                width: 70px;
+            }
+            .btn {
+                font-size: 10px;
+                padding: 8px 12px;
+            }
+            .share-page-btn {
+                font-size: 10px;
+                padding: 8px 12px;
+            }
+            .title {
+                font-size: 15px;
+            }
+            .timer-badge {
+                font-size: 10px;
+                padding: 2px 10px;
+            }
+            .phase-badge {
+                font-size: 8px;
+                padding: 2px 10px;
+            }
+            .results-grid .r-item .num {
+                font-size: 14px;
+            }
+            .results-modal {
+                padding: 16px 10px 20px;
+                border-radius: 24px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1710,6 +1973,29 @@
     </div>
 
     <div class="app" id="app">
+        <!-- ─── EVENT BANNER ─── -->
+        <div class="event-banner">
+            <div class="banner-title">
+                Surprise &amp; Shine · Apple Event 2026
+            </div>
+            <div class="banner-date">
+                📅 Wednesday, September 9, 2026 · 10:00 a.m. PT / 1:00 p.m. ET / 6:00 p.m. BST
+            </div>
+            <div class="banner-details">
+                <div class="time-block">
+                    <span><span class="label">📍</span> Apple Park, Cupertino</span>
+                </div>
+                <div class="watch-links">
+                    <span class="label">📺 Watch:</span>
+                    <a href="https://www.apple.com/apple-events/" target="_blank" rel="noopener">Apple Events</a>
+                    <span style="opacity:0.4;">·</span>
+                    <a href="https://tv.apple.com/" target="_blank" rel="noopener">Apple TV app</a>
+                    <span style="opacity:0.4;">·</span>
+                    <a href="https://www.youtube.com/@Apple" target="_blank" rel="noopener">YouTube</a>
+                </div>
+            </div>
+        </div>
+
         <!-- ─── STEP INDICATOR ─── -->
         <div class="step-indicator">
             <div class="step-item" id="step1">
@@ -1719,12 +2005,12 @@
             <div class="step-connector"></div>
             <div class="step-item" id="step2">
                 <div class="circle" id="step2Circle">2</div>
-                <div class="step-label">Live <small>Watch & mark</small></div>
+                <div class="step-label">Live <small>Watch &amp; mark</small></div>
             </div>
             <div class="step-connector"></div>
             <div class="step-item" id="step3">
                 <div class="circle" id="step3Circle">3</div>
-                <div class="step-label">Share <small>Celebrate & share</small></div>
+                <div class="step-label">Share <small>Celebrate &amp; share</small></div>
             </div>
         </div>
 
@@ -1847,7 +2133,7 @@
             <button class="share-page-btn" id="sharePageBtn">🔗 Share this game</button>
         </div>
 
-        <!-- ─── SOCIAL LINKS with logos ─── -->
+        <!-- ─── SOCIAL LINKS ─── -->
         <div class="social-links">
             <span>Made with ❤️ by</span>
             <a href="https://www.linkedin.com/in/itneil/" target="_blank" rel="noopener">
@@ -2194,7 +2480,7 @@
         }
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        // EASTER EGG (no visible counter)
+        // EASTER EGG
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
         function triggerEasterEgg() {
@@ -2247,7 +2533,7 @@
 
                         div.appendChild(content);
 
-                        // Easter egg click handler (no counter, subtle feedback)
+                        // Easter egg click handler
                         div.addEventListener('click', (e) => {
                             e.stopPropagation();
                             if (state.phase === 'pre' || state.phase === 'live') {
@@ -2264,7 +2550,6 @@
                                 div.classList.add('flash');
 
                                 if (svgEl) {
-                                    const brightness = 0.5 + (state.appleClickCount / 20);
                                     const color = `hsl(210, 30%, ${Math.min(65, 40 + state.appleClickCount * 2)}%)`;
                                     svgEl.style.fill = color;
                                     svgEl.style.opacity = 0.5 + (state.appleClickCount / 25);
@@ -2780,7 +3065,7 @@
         }
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        // RESULTS (compact)
+        // RESULTS
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
         function generateResults() {
@@ -2901,7 +3186,7 @@
         }
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        // SHARE - Square image (800x800) with Web Share API
+        // SHARE
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
         function generateShareImage() {
@@ -2911,7 +3196,6 @@
             const w = 800,
                 h = 800;
 
-            // Background
             const grad = ctx.createRadialGradient(300, 200, 100, 500, 400, 600);
             grad.addColorStop(0, '#e6f2ff');
             grad.addColorStop(0.4, '#d0e8ff');
@@ -2926,7 +3210,6 @@
             ctx.fillStyle = glow;
             ctx.fillRect(0, 0, w, h);
 
-            // Card background
             ctx.shadowColor = 'rgba(0,0,0,0.04)';
             ctx.shadowBlur = 40;
             ctx.beginPath();
@@ -2938,7 +3221,6 @@
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
-            // ─── TITLE ───
             ctx.fillStyle = '#003d7a';
             ctx.font = '700 48px "Inter", sans-serif';
             ctx.textAlign = 'center';
@@ -2948,13 +3230,11 @@
             ctx.font = '500 20px "Inter", sans-serif';
             ctx.fillText('Apple Event Bingo · 2026', w / 2, 135);
 
-            // ─── CONTEXT LINE ───
             ctx.fillStyle = '#1e2b3a';
             ctx.font = '500 17px "Inter", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('24 predictions · Live event companion · Bingo fun!', w / 2, 175);
 
-            // ─── STATS (larger) ───
             const stats = [
                 { label: 'Bingo Lines', value: data.bingoCount, color: '#b06a00' },
                 { label: 'Hits', value: `${data.announced}/${data.total}`, color: '#1f8b3a' },
@@ -2997,7 +3277,6 @@
                 ctx.fillText(s.label, cx + boxW / 2, cy + 74);
             });
 
-            // ─── BEST CALL & RIDICULOUS HIT ───
             ctx.textAlign = 'left';
             ctx.fillStyle = '#1e2b3a';
             ctx.font = '500 18px "Inter", sans-serif';
@@ -3009,19 +3288,16 @@
                 ctx.fillText(`🤯 Ridiculous hit: ${data.ridHit}`, 50, 548);
             }
 
-            // ─── CLICHÉS & FIRST BINGO ───
             ctx.fillStyle = '#5a7b9a';
             ctx.font = '500 16px "Inter", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(`🎬 Clichés: ${data.questDone}/${data.totalQuests}  ·  ⏱️ First Bingo: ${data.firstBingo}`, w / 2, 600);
 
-            // ─── URL ───
             ctx.fillStyle = '#007AFF';
             ctx.font = '500 16px "Inter", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('🔗 Play at: neil-bh.github.io/apple-bingo', w / 2, 640);
 
-            // ─── ATTRIBUTION ───
             ctx.fillStyle = '#8ab0d0';
             ctx.font = '500 13px "Inter", sans-serif';
             ctx.textAlign = 'center';
@@ -3085,7 +3361,6 @@
                 }
             }
 
-            // Fallback: download image + copy text
             const link = document.createElement('a');
             link.download = 'apple-bingo-results.png';
             link.href = canvas.toDataURL('image/png');
@@ -3125,19 +3400,15 @@
                 }
             }
 
-            // Fallback: copy URL
             try {
                 await navigator.clipboard.writeText(url + '\n\n' + text);
                 showToast('🔗 Link copied to clipboard!');
             } catch (e) {
-                // Ultra-fallback: prompt
                 prompt('Copy this link to share:', url);
             }
         }
 
         sharePageBtn.addEventListener('click', sharePage);
-
-        // ─── TOAST ──────────────────────────────────────────────────────
 
         function showToast(message) {
             const toast = document.createElement('div');
