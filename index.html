@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>🍎 Surprise & Shine · Apple Event Bingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <!-- ─── GoatCounter Analytics (free, privacy‑friendly) ─── -->
+    <!-- Your GoatCounter code is already correct. No footer link is required. -->
+    <script data-goatcounter="https://apple-bingo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <style>
+        /* ──────────── RESET & BASE ──────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: radial-gradient(ellipse at 30% 20%, #e6f2ff 0%, #b0d4f0 40%, #7ab0e0 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(0, 122, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.10) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 56px;
+            padding: 30px 36px 40px;
+            box-shadow: 0 30px 70px rgba(0, 60, 120, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .app::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.06), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ──────────── STEP INDICATOR ──────────── */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            padding: 0 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        .step-item .circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            background: rgba(0, 122, 255, 0.08);
+            border: 2px solid rgba(0, 122, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #007AFF;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .step-item .circle.active {
+            background: #007AFF;
+            border-color: #007AFF;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25);
+        }
+        .step-item .circle.done {
+            background: #34c759;
+            border-color: #34c759;
+            color: #fff;
+        }
+        .step-item .step-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e2b3a;
+            letter-spacing: -0.2px;
+        }
+        .step-item .step-label small {
+            display: block;
+            font-weight: 400;
+            font-size: 12px;
+            color: #5a7b9a;
+            margin-top: 2px;
+        }
+        .step-connector {
+            height: 2px;
+            flex: 0 0 40px;
+            background: rgba(0, 122, 255, 0.15);
+            margin: 0 6px;
+        }
+        @media (max-width: 700px) {
+            .step-item .step-label {
+                display: none;
+            }
+            .step-connector {
+                flex: 0 0 20px;
+            }
+        }
+
+        /* ──────────── HEADER ──────────── */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 2;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-svg {
+            width: 36px;
+            height: 36px;
+            fill: #1e2b3a;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        .logo-svg:hover {
+            transform: scale(1.05);
+        }
+        .title-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .title {
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -0.4px;
+            background: linear-gradient(135deg, #003d7a, #007AFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 12px;
+            font-weight: 600;
+            color: #5a7b9a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .timer-badge {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e2b3a;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-variant-numeric: tabular-nums;
+            backdrop-filter: blur(4px);
+        }
+        .timer-badge .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #34c759;
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+        .timer-badge .dot.paused {
+            background: #ff9500;
+            animation: none;
+        }
+        .timer-badge .dot.idle {
+            background: #8ab0d0;
+            animation: none;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.2;
+                transform: scale(0.6);
+            }
+        }
+        .phase-badge {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 6px 18px;
+            border-radius: 60px;
+            background: rgba(0, 122, 255, 0.08);
+            color: #007AFF;
+            border: 1px solid rgba(0, 122, 255, 0.1);
+        }
+        .phase-badge.live {
+            background: rgba(52, 199, 89, 0.10);
+            color: #1f8b3a;
+            border-color: rgba(52, 199, 89, 0.15);
+            animation: glow-green 2s ease-in-out infinite;
+        }
+        @keyframes glow-green {
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(52, 199, 89, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(52, 199, 89, 0.1);
+            }
+        }
+        .phase-badge.post {
+            background: rgba(255, 149, 0, 0.08);
+            color: #b06a00;
+            border-color: rgba(255, 149, 0, 0.1);
+        }
+
+        /* ──────────── CELEBRATION OVERLAY ──────────── */
+        .celebration-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+        .celebration-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .celebration-content {
+            text-align: center;
+            animation: celebration-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        @keyframes celebration-pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .celebration-content .emoji-big {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 16px;
+            animation: float 2s ease-in-out infinite;
+        }
+        .celebration-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+        .celebration-content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .celebration-content .btn {
+            margin-top: 28px;
+            background: #fff;
+            color: #007AFF;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .celebration-content .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ──────────── PRE-GAME PROMPT ──────────── */
+        .pre-game-prompt {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+        }
+        .pre-game-prompt .message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1e2b3a;
+        }
+        .pre-game-prompt .message .highlight {
+            color: #007AFF;
+            font-weight: 700;
+        }
+        .pre-game-prompt .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .pre-game-prompt .progress-bar-bg {
+            width: 160px;
+            height: 6px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .pre-game-prompt .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #007AFF, #66aaff);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        .pre-game-prompt .progress-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e2b3a;
+            min-width: 44px;
+        }
+        .btn-lock {
+            background: #007AFF;
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 30px rgba(0, 122, 255, 0.15);
+        }
+        .btn-lock:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 122, 255, 0.25);
+        }
+        .btn-lock:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .btn-lock.locked {
+            background: #34c759;
+            box-shadow: 0 8px 30px rgba(52, 199, 89, 0.15);
+        }
+        .btn-lock.ready {
+            animation: pulse-lock 1.2s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.4);
+        }
+        @keyframes pulse-lock {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(0, 122, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 122, 255, 0);
+            }
+        }
+        .ready-hint {
+            font-size: 12px;
+            font-weight: 600;
+            color: #007AFF;
+            margin-left: 4px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .ready-hint.show {
+            opacity: 1;
+        }
+
+        /* ──────────── MAIN GRID ──────────── */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 28px;
+            position: relative;
+            z-index: 2;
+        }
+        @media (max-width: 820px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .app {
+                padding: 20px 16px 28px;
+                border-radius: 40px;
+            }
+            .pre-game-prompt {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .pre-game-prompt .progress-wrap {
+                justify-content: center;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        @media (max-width: 480px) {
+            .title {
+                font-size: 18px;
+            }
+            .timer-badge {
+                font-size: 12px;
+                padding: 4px 14px;
+            }
+            .pre-game-prompt .progress-bar-bg {
+                width: 100px;
+            }
+            .step-item .circle {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+            }
+        }
+
+        /* ──────────── BINGO BOARD ──────────── */
+        .board-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .board-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e2b3a;
+            letter-spacing: -0.2px;
+        }
+        .board-header .stats {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #5a7b9a;
+        }
+        .board-header .stats span {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .board-header .stats .num {
+            color: #1e2b3a;
+            font-weight: 700;
+        }
+        .board-header .stats .num.gold {
+            color: #b06a00;
+        }
+
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            aspect-ratio: 5/5;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .cell {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1e2b3a;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 72px;
+            line-height: 1.2;
+            word-break: break-word;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .cell .label,
+        .cell .badge,
+        .cell .conf-indicator {
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+        .cell.revealed .label,
+        .cell.revealed .badge,
+        .cell.revealed .conf-indicator {
+            opacity: 1;
+        }
+        .cell.free .label,
+        .cell.free .badge,
+        .cell.free .conf-indicator {
+            display: none;
+        }
+        .cell .badge.show {
+            opacity: 1;
+        }
+        .cell.revealed .badge.show {
+            opacity: 1;
+        }
+        .cell:active {
+            transform: scale(0.94);
+        }
+
+        /* ─── Free space with Apple logo + "Free Space" label (dimmed, no counter) ─── */
+        .cell.free {
+            background: rgba(0, 122, 255, 0.03);
+            border-color: rgba(0, 122, 255, 0.06);
+            cursor: pointer;
+            padding: 6px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+        .cell.free .free-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            pointer-events: none;
+        }
+        .free-apple-svg {
+            width: 32px;
+            height: 32px;
+            fill: #8a9aaa;
+            display: block;
+            transition: transform 0.15s ease, fill 0.3s ease;
+            opacity: 0.7;
+        }
+        .cell.free .free-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #8a9aaa;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .cell.free .free-apple-svg.rumble {
+            animation: rumble 0.15s ease 3;
+        }
+        @keyframes rumble {
+            0%,
+            100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(-3px) rotate(-3deg);
+            }
+            75% {
+                transform: translateX(3px) rotate(3deg);
+            }
+        }
+        .cell.free.flash {
+            animation: flash-subtle 0.3s ease 2;
+        }
+        @keyframes flash-subtle {
+            0%,
+            100% {
+                background: rgba(0, 122, 255, 0.03);
+            }
+            50% {
+                background: rgba(0, 122, 255, 0.10);
+            }
+        }
+
+        /* Confidence states */
+        .cell.confidence-definitely {
+            background: rgba(52, 199, 89, 0.08);
+            border-color: rgba(52, 199, 89, 0.15);
+        }
+        .cell.confidence-definitely .label {
+            color: #1f8b3a;
+        }
+        .cell.confidence-maybe {
+            background: rgba(255, 149, 0, 0.06);
+            border-color: rgba(255, 149, 0, 0.12);
+        }
+        .cell.confidence-maybe .label {
+            color: #b06a00;
+        }
+        .cell.confidence-ridiculous {
+            background: rgba(175, 82, 222, 0.06);
+            border-color: rgba(175, 82, 222, 0.12);
+        }
+        .cell.confidence-ridiculous .label {
+            color: #8b2f97;
+        }
+
+        .cell.announced-hit {
+            background: rgba(52, 199, 89, 0.10);
+            border-color: rgba(52, 199, 89, 0.15);
+        }
+        .cell.announced-hit .label {
+            color: #1f8b3a;
+        }
+        .cell.announced-hit .badge {
+            color: #1f8b3a;
+        }
+
+        .cell.in-line {
+            box-shadow: inset 0 0 0 2px rgba(0, 122, 255, 0.2);
+            animation: glow-line 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes glow-line {
+            0% {
+                box-shadow: inset 0 0 0 2px rgba(0, 122, 255, 0.05);
+            }
+            100% {
+                box-shadow: inset 0 0 0 3px rgba(0, 122, 255, 0.25);
+            }
+        }
+        .cell.bingo-highlight {
+            background: rgba(255, 215, 0, 0.12) !important;
+            border-color: #ffd700 !important;
+            animation: bingo-pop 0.6s ease;
+        }
+        @keyframes bingo-pop {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.06);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .cell .conf-indicator {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 11px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* ─── SHUFFLE ANIMATION ─── */
+        @keyframes shuffleTile {
+            0% {
+                transform: scale(0.7) rotate(-10deg) translateY(-30px);
+                opacity: 0;
+            }
+            35% {
+                transform: scale(1.25) rotate(6deg) translateY(15px);
+                opacity: 1;
+            }
+            65% {
+                transform: scale(0.9) rotate(-4deg) translateY(-5px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg) translateY(0);
+                opacity: 1;
+            }
+        }
+        .cell.shuffling {
+            animation: shuffleTile 0.9s ease forwards;
+        }
+
+        /* ──────────── CONFIDENCE POPUP ──────────── */
+        .confidence-popup {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 16px 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 180px;
+            animation: popIn 0.2s ease;
+        }
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .confidence-popup .popup-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e2b3a;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+        .confidence-popup .popup-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .confidence-popup .popup-options button {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(0, 122, 255, 0.1);
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e2b3a;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            text-align: left;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .confidence-popup .popup-options button:hover {
+            background: rgba(0, 122, 255, 0.04);
+            border-color: rgba(0, 122, 255, 0.15);
+        }
+        .confidence-popup .popup-options button:active {
+            transform: scale(0.96);
+        }
+        .confidence-popup .popup-options button .emoji {
+            font-size: 18px;
+        }
+
+        /* ──────────── DETAILS PANEL ──────────── */
+        .detail-panel {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 20px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+        .detail-panel h3 {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5a7b9a;
+            margin-bottom: 14px;
+        }
+        .detail-panel .detail-content {
+            flex: 1;
+            font-size: 13px;
+            color: #1e2b3a;
+            line-height: 1.5;
+            overflow-y: auto;
+            max-height: 200px;
+        }
+        .detail-panel .detail-content .detail-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #003d7a;
+            margin-bottom: 6px;
+        }
+        .detail-panel .detail-content .detail-text {
+            color: #2a4a6a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .detail-panel .detail-content .detail-empty {
+            color: #8ab0d0;
+            font-style: italic;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* ──────────── SIDE PANEL (Stats) ──────────── */
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .panel-card {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        .panel-card h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #5a7b9a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(0, 122, 255, 0.04);
+        }
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        .stat-row .label {
+            color: #5a7b9a;
+            font-size: 12px;
+        }
+        .stat-row .value {
+            font-weight: 700;
+            color: #1e2b3a;
+            font-size: 13px;
+        }
+        .stat-row .value.gold {
+            color: #b06a00;
+        }
+        .stat-row .value.green {
+            color: #1f8b3a;
+        }
+        .stat-row .value.purple {
+            color: #8b2f97;
+        }
+        .stat-row .value.red {
+            color: #d0342c;
+        }
+
+        .pressure-box {
+            margin-top: 8px;
+            font-size: 12px;
+            padding: 10px 14px;
+            border-radius: 18px;
+            background: rgba(0, 122, 255, 0.03);
+            border: 1px solid rgba(0, 122, 255, 0.05);
+            color: #2a4a6a;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .pressure-box.active {
+            background: rgba(0, 122, 255, 0.04);
+            border-color: rgba(0, 122, 255, 0.08);
+            color: #1e2b3a;
+        }
+
+        /* ──────────── LIVE STATUS CARD ──────────── */
+        .live-status-card {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+        }
+        .live-status-card.visible {
+            display: block;
+        }
+        .live-status-card h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #5a7b9a;
+            margin-bottom: 10px;
+        }
+        .live-status-card .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(52, 199, 89, 0.06);
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(52, 199, 89, 0.08);
+        }
+        .live-status-card .live-indicator .pulse-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #34c759;
+            animation: pulse-dot 1.2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .live-status-card .live-indicator .status-text {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e2b3a;
+        }
+        .live-status-card .live-indicator .status-sub {
+            font-size: 12px;
+            color: #5a7b9a;
+        }
+        .live-status-card .instruction {
+            font-size: 12px;
+            color: #2a4a6a;
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: rgba(0, 122, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 122, 255, 0.05);
+            text-align: center;
+        }
+        .live-status-card .instruction strong {
+            color: #007AFF;
+        }
+
+        /* ──────────── KEYNOTE CLICHÉS ──────────── */
+        .cliches-section {
+            position: relative;
+            z-index: 2;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 122, 255, 0.06);
+        }
+        .cliches-section .header-cliches {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .cliches-section .header-cliches h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e2b3a;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cliches-section .header-cliches .count-badge {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #5a7b9a;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .cliches-scroll {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 110px;
+            overflow-y: auto;
+            padding: 4px 2px;
+            align-content: flex-start;
+        }
+        .cliches-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+        .cliches-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 122, 255, 0.15);
+            border-radius: 10px;
+        }
+        .cliche-item {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #2a4a6a;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            white-space: nowrap;
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+        }
+        .cliche-item:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .cliche-item:active {
+            transform: scale(0.94);
+        }
+        .cliche-item.done {
+            background: rgba(52, 199, 89, 0.06);
+            border-color: rgba(52, 199, 89, 0.1);
+            color: #1f8b3a;
+            text-decoration: line-through 1px rgba(52, 199, 89, 0.15);
+        }
+        .cliche-item.done::before {
+            content: '✓ ';
+            font-weight: 800;
+        }
+
+        /* ──────────── BUTTONS ──────────── */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        .btn {
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.4);
+            color: #1e2b3a;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+        }
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            color: #003d7a;
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn.primary {
+            background: #007AFF;
+            color: #fff;
+            border-color: #007AFF;
+            box-shadow: 0 8px 30px rgba(0, 122, 255, 0.15);
+        }
+        .btn.primary:hover {
+            background: #0055b3;
+            border-color: #0055b3;
+            box-shadow: 0 12px 40px rgba(0, 122, 255, 0.2);
+        }
+        .btn.gold {
+            background: rgba(255, 215, 0, 0.06);
+            color: #b06a00;
+            border-color: rgba(255, 215, 0, 0.1);
+        }
+        .btn.gold:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ──────────── OVERLAYS ──────────── */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 56px;
+            padding: 30px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .overlay .big {
+            font-size: 72px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #007AFF, #66aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: bingo-float 1.8s ease-in-out infinite;
+            text-shadow: 0 0 60px rgba(0, 122, 255, 0.1);
+        }
+        @keyframes bingo-float {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.02);
+            }
+        }
+        .overlay .sub {
+            font-size: 20px;
+            color: #1e2b3a;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .overlay .detail {
+            font-size: 14px;
+            color: #5a7b9a;
+            margin-top: 6px;
+        }
+        .overlay .btn {
+            margin-top: 28px;
+        }
+
+        /* ─── RESULTS MODAL (compact, no scroll) ─── */
+        .results-modal {
+            position: absolute;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border-radius: 56px;
+            padding: 28px 24px 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            overflow: hidden;
+        }
+        .results-modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .results-modal .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            font-size: 26px;
+            background: none;
+            border: none;
+            color: #5a7b9a;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 40px;
+            transition: background 0.2s;
+            font-family: inherit;
+            line-height: 1;
+        }
+        .results-modal .close-btn:hover {
+            background: rgba(0, 0, 0, 0.04);
+            color: #1e2b3a;
+        }
+        .results-content {
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+        }
+        .results-content h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 2px;
+            color: #1e2b3a;
+            letter-spacing: -0.3px;
+        }
+        .results-content .event-name {
+            font-size: 12px;
+            color: #5a7b9a;
+            margin-bottom: 12px;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin: 8px 0 10px;
+        }
+        .results-grid .r-item {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 14px;
+            padding: 8px 4px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .results-grid .r-item .num {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e2b3a;
+        }
+        .results-grid .r-item .lbl {
+            font-size: 8px;
+            color: #5a7b9a;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 1px;
+        }
+        .results-grid .r-item.gold .num {
+            color: #b06a00;
+        }
+        .results-grid .r-item.green .num {
+            color: #1f8b3a;
+        }
+        .results-grid .r-item.purple .num {
+            color: #8b2f97;
+        }
+        .results-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px 16px;
+            font-size: 12px;
+            color: #2a4a6a;
+            margin: 4px 0 8px;
+            text-align: left;
+            padding: 0 4px;
+        }
+        .results-detail .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(0, 122, 255, 0.04);
+        }
+        .results-detail .detail-item .dl {
+            color: #5a7b9a;
+            font-size: 11px;
+        }
+        .results-detail .detail-item .dv {
+            font-weight: 600;
+            color: #1e2b3a;
+            font-size: 12px;
+        }
+        .results-detail .detail-item .dv.highlight {
+            color: #007AFF;
+        }
+        .results-detail .detail-item .dv.gold {
+            color: #b06a00;
+        }
+        .results-detail .detail-item .dv.green {
+            color: #1f8b3a;
+        }
+        .results-detail .detail-item .dv.purple {
+            color: #8b2f97;
+        }
+        .results-detail .detail-item .dv.red {
+            color: #d0342c;
+        }
+        .results-detail .full-width {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4px 0 0;
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e2b3a;
+        }
+        .results-modal .btn {
+            margin-top: 8px;
+            padding: 10px 32px;
+            font-size: 13px;
+        }
+
+        /* ──────────── CONFETTI ──────────── */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* ──────────── RESPONSIVE ──────────── */
+        @media (max-width: 500px) {
+            .cell {
+                min-height: 54px;
+                font-size: 9px;
+                border-radius: 14px;
+                padding: 4px 2px;
+            }
+            .cell .label {
+                font-size: 8px;
+            }
+            .bingo-grid {
+                gap: 5px;
+            }
+            .overlay .big {
+                font-size: 48px;
+            }
+            .results-grid {
+                gap: 4px;
+            }
+            .results-grid .r-item .num {
+                font-size: 16px;
+            }
+            .btn {
+                padding: 10px 18px;
+                font-size: 12px;
+            }
+            .cliches-scroll {
+                max-height: 80px;
+            }
+            .cliche-item {
+                font-size: 10px;
+                padding: 4px 12px;
+            }
+            .detail-panel {
+                min-height: 120px;
+            }
+            .free-apple-svg {
+                width: 24px;
+                height: 24px;
+            }
+            .cell.free .free-label {
+                font-size: 7px;
+            }
+            .celebration-content h1 {
+                font-size: 32px;
+            }
+            .celebration-content .emoji-big {
+                font-size: 56px;
+            }
+            .results-detail {
+                grid-template-columns: 1fr;
+            }
+            .results-modal {
+                padding: 20px 16px 24px;
+            }
+            .results-content h2 {
+                font-size: 18px;
+            }
+        }
+        @media (max-width: 400px) {
+            .cell {
+                min-height: 44px;
+                font-size: 7px;
+                border-radius: 10px;
+            }
+            .cell .label {
+                font-size: 7px;
+            }
+            .bingo-grid {
+                gap: 3px;
+            }
+            .app {
+                padding: 12px 10px 16px;
+                border-radius: 32px;
+            }
+            .title {
+                font-size: 16px;
+            }
+            .pre-game-prompt .progress-bar-bg {
+                width: 80px;
+            }
+            .free-apple-svg {
+                width: 20px;
+                height: 20px;
+            }
+            .cell.free .free-label {
+                font-size: 6px;
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ──────────── SHARE CANVAS ──────────── */
+        #shareCanvas {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 800px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        /* ──────────── EXTRA POLISH ──────────── */
+        .cell:not(.free):not(.shuffling):hover {
+            background: rgba(255, 255, 255, 0.75);
+            box-shadow: 0 4px 16px rgba(0, 122, 255, 0.08);
+            transform: translateY(-1px);
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(0.95);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+        .cell.bingo-highlight .label {
+            animation: sparkle 0.8s ease-in-out 3;
+        }
+
+        /* ──────────── SOCIAL LINKS with logos ──────────── */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #8ab0d0;
+            z-index: 2;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        .social-links .sep {
+            color: #c0d8e8;
+        }
+        .social-links a {
+            color: #5a7b9a;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .social-links a:hover {
+            color: #007AFF;
+            text-decoration: underline;
+        }
+        .social-links .icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .social-links .icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        /* ──────────── EASTER EGG (About This Mac) ──────────── */
+        .easter-egg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .easter-egg-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .easter-egg-box {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 32px 40px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            animation: popIn 0.4s ease;
+        }
+        .easter-egg-box .egg-icon {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .easter-egg-box h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e2b3a;
+            letter-spacing: -0.3px;
+        }
+        .easter-egg-box .version {
+            font-size: 14px;
+            color: #5a7b9a;
+            margin: 4px 0 12px;
+            font-weight: 500;
+        }
+        .easter-egg-box .message {
+            font-size: 14px;
+            color: #2a4a6a;
+            line-height: 1.6;
+            margin: 8px 0 16px;
+        }
+        .easter-egg-box .egg-btn {
+            background: #007AFF;
+            color: #fff;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .easter-egg-box .egg-btn:hover {
+            background: #0055b3;
+            transform: scale(1.02);
+        }
+
+        /* ──────────── ACKNOWLEDGMENT ──────────── */
+        .acknowledgment {
+            font-size: 11px;
+            color: #8ab0d0;
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 122, 255, 0.06);
+            letter-spacing: 0.2px;
+        }
+        .acknowledgment a {
+            color: #5a7b9a;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .acknowledgment a:hover {
+            color: #007AFF;
+            text-decoration: underline;
+        }
+
+        /* ──────────── DISCLAIMER ──────────── */
+        .disclaimer {
+            font-size: 10px;
+            color: #a0b8c8;
+            text-align: center;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(0, 122, 255, 0.04);
+            line-height: 1.5;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .disclaimer a {
+            color: #8ab0d0;
+            text-decoration: none;
+        }
+        .disclaimer a:hover {
+            color: #5a7b9a;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── CELEBRATION OVERLAY ─── -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="celebration-content">
+            <span class="emoji-big">🎉</span>
+            <h1>Enjoy the Event!</h1>
+            <p>Your predictions are locked. Now sit back, watch the keynote, and mark each tile as it happens.</p>
+            <button class="btn" id="celebrationDismiss">Let's Go! 🍎</button>
+        </div>
+    </div>
+
+    <!-- ─── EASTER EGG OVERLAY ─── -->
+    <div class="easter-egg-overlay" id="easterEggOverlay">
+        <div class="easter-egg-box">
+            <span class="egg-icon">🍎</span>
+            <h2>About This Mac</h2>
+            <div class="version">Surprise & Shine Bingo · Version 2026.9</div>
+            <div class="message">
+                <p style="margin-bottom:6px;">"The best way to predict the future is to create it."</p>
+                <p style="font-size:13px;color:#5a7b9a;">— Apple Event Bingo, 2026</p>
+                <p style="margin-top:10px;font-size:13px;color:#5a7b9a;">
+                    🎯 24 predictions · 🏆 Bingo lines · 🤯 Shock hits
+                </p>
+                <p style="font-size:12px;color:#8ab0d0;margin-top:6px;">
+                    Made with ❤️ by Neil Bourne-Harris
+                </p>
+            </div>
+            <button class="egg-btn" id="easterEggDismiss">OK</button>
+        </div>
+    </div>
+
+    <div class="app" id="app">
+        <!-- ─── STEP INDICATOR ─── -->
+        <div class="step-indicator">
+            <div class="step-item" id="step1">
+                <div class="circle active" id="step1Circle">1</div>
+                <div class="step-label">Pre-Event <small>Set your 24 predictions</small></div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step2">
+                <div class="circle" id="step2Circle">2</div>
+                <div class="step-label">Live <small>Watch & mark</small></div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step3">
+                <div class="circle" id="step3Circle">3</div>
+                <div class="step-label">Share <small>Celebrate & share</small></div>
+            </div>
+        </div>
+
+        <!-- ─── HEADER ─── -->
+        <header class="header">
+            <div class="logo-area">
+                <!-- Apple SVG logo -->
+                <svg class="logo-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z"/>
+                </svg>
+                <div class="title-group">
+                    <span class="title">Surprise &amp; Shine</span>
+                    <span class="subtitle">Apple Event Bingo · 2026</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="phase-badge" id="phaseBadge">⏳ Pre-event</span>
+                <div class="timer-badge" id="timerDisplay">
+                    <span class="dot idle" id="timerDot"></span>
+                    <span id="timerText">--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── PRE-GAME PROMPT ─── -->
+        <div class="pre-game-prompt" id="preGamePrompt">
+            <div class="message" id="preGameMessage">
+                <span>🎯</span>
+                <span><strong>Step 1:</strong> Tap each of the <span class="highlight">24 predictions</span> below to set your confidence:</span>
+                <span style="display:inline-flex;gap:8px;font-size:12px;font-weight:600;">
+                    <span style="color:#1f8b3a;">Definitely</span>
+                    <span style="color:#b06a00;">Maybe</span>
+                    <span style="color:#8b2f97;">Ridiculous</span>
+                </span>
+                <span class="ready-hint" id="readyHint">✨ All set! Ready to lock?</span>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="confidenceProgress" style="width:0%;"></div>
+                </div>
+                <span class="progress-text" id="progressText">0/24</span>
+                <button class="btn-lock" id="lockBtn">🔒 Lock Predictions</button>
+            </div>
+        </div>
+
+        <!-- ─── MAIN GRID ─── -->
+        <div class="main-grid">
+            <!-- Board -->
+            <section class="board-section">
+                <div class="board-header">
+                    <h2>📋 Your Card</h2>
+                    <div class="stats">
+                        <span>🎯 <span class="num" id="markedCount">0</span>/24</span>
+                        <span>🏆 <span class="num gold" id="bingoCount">0</span></span>
+                    </div>
+                </div>
+                <div class="bingo-grid" id="bingoGrid"></div>
+                <div class="pressure-box" id="pressureBox">💡 Tap each tile to set your confidence.</div>
+            </section>
+
+            <!-- Right Column -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="detail-panel" id="detailPanel">
+                    <h3>📖 Prediction Details</h3>
+                    <div class="detail-content" id="detailContent">
+                        <div class="detail-empty">Tap a prediction to learn more.</div>
+                    </div>
+                </div>
+
+                <!-- ─── LIVE STATUS CARD ─── -->
+                <div class="live-status-card" id="liveStatusCard">
+                    <h3>🔴 Live Status</h3>
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        <div>
+                            <div class="status-text">Event is live!</div>
+                            <div class="status-sub">Tap tiles to mark announcements</div>
+                        </div>
+                    </div>
+                    <div class="instruction">
+                        👆 <strong>Tap</strong> a tile when its prediction is announced.
+                    </div>
+                </div>
+
+                <!-- ─── LIVE STATS ─── -->
+                <div class="side-panel">
+                    <div class="panel-card">
+                        <h3>📊 Live Stats</h3>
+                        <div class="stat-row"><span class="label">Announced</span><span class="value" id="statMarked">0/24</span></div>
+                        <div class="stat-row"><span class="label">Bingo Lines</span><span class="value gold" id="statBingos">0</span></div>
+                        <div class="stat-row"><span class="label">✅ Called It</span><span class="value green" id="statPerfect">0</span></div>
+                        <div class="stat-row"><span class="label">🤯 Wild Guess</span><span class="value purple" id="statShock">0</span></div>
+                        <div class="stat-row"><span class="label">❌ Wrong Call</span><span class="value red" id="statMiss">0</span></div>
+                        <div class="stat-row"><span class="label">First Bingo</span><span class="value" id="statFirstBingo">—</span></div>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3>🏅 Accuracy</h3>
+                        <div style="font-size:28px;font-weight:800;text-align:center;color:#003d7a;" id="accuracyDisplay">—</div>
+                        <div style="font-size:11px;text-align:center;color:#5a7b9a;margin-top:2px;">(Called It + Wild) / Total Confident</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── KEYNOTE CLICHÉS ─── -->
+        <div class="cliches-section">
+            <div class="header-cliches">
+                <h3>🎬 Keynote Clichés <span style="font-weight:400;font-size:12px;color:#5a7b9a;">(tap to spot)</span></h3>
+                <span class="count-badge" id="clicheCount">0 / 16</span>
+            </div>
+            <div class="cliches-scroll" id="questList"></div>
+        </div>
+
+        <!-- ─── ACTIONS ─── -->
+        <div class="actions">
+            <button class="btn primary" id="finishBtn">📋 Finish Event</button>
+            <button class="btn gold" id="shareBtn">📤 Share Results</button>
+            <button class="btn" id="resetBtn">🔄 New Card</button>
+            <button class="btn" id="resetAllBtn">🔄 Reset All</button>
+        </div>
+
+        <!-- ─── SOCIAL LINKS with logos ─── -->
+        <div class="social-links">
+            <span>Made with ❤️ by</span>
+            <a href="https://www.linkedin.com/in/itneil/" target="_blank" rel="noopener">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                Neil Bourne-Harris
+            </a>
+            <span class="sep">·</span>
+            <a href="https://github.com/neil-bh" target="_blank" rel="noopener">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>
+                GitHub
+            </a>
+        </div>
+
+        <!-- ─── ACKNOWLEDGMENT ─── -->
+        <div class="acknowledgment">
+            🧠 Concept inspired by <a href="https://basicappleguy.com/basicappleblog/surprise-and-shine-apple-event-bingo" target="_blank" rel="noopener">Basic Apple Guy's Surprise & Shine Bingo</a>
+        </div>
+
+        <!-- ─── DISCLAIMER ─── -->
+        <div class="disclaimer">
+            This site has no affiliation, endorsement, or official relationship with Apple Inc. 
+            All Apple-related trademarks, product names, and logos are the property of Apple Inc. 
+            and are used here for descriptive and informational purposes only.
+        </div>
+
+        <!-- ─── OVERLAYS ─── -->
+        <div class="overlay" id="bingoOverlay">
+            <div class="big">🏆 BINGO!</div>
+            <div class="sub" id="bingoSub">You completed a line!</div>
+            <div class="detail" id="bingoDetail">Surprise &amp; Shine 2026</div>
+            <button class="btn primary" id="bingoDismiss">Awesome! ✨</button>
+        </div>
+
+        <div class="results-modal" id="resultsModal">
+            <button class="close-btn" id="resultsClose">✕</button>
+            <div class="results-content" id="resultsContent">
+                <h2>📋 Event Report</h2>
+                <div class="event-name">Surprise &amp; Shine · September 9, 2026</div>
+                <div class="results-grid" id="resultsGrid"></div>
+                <div class="results-detail" id="resultsDetail"></div>
+                <button class="btn primary" id="resultsShare">📤 Share Results</button>
+            </div>
+        </div>
+
+        <!-- ─── CONFIDENCE POPUP ─── -->
+        <div class="confidence-popup" id="confidencePopup">
+            <div class="popup-title" id="popupTitle">Set confidence</div>
+            <div class="popup-options" id="popupOptions">
+                <button data-conf="definitely"><span class="emoji">✅</span> Definitely</button>
+                <button data-conf="maybe"><span class="emoji">❓</span> Maybe</button>
+                <button data-conf="ridiculous"><span class="emoji">🤯</span> Ridiculous</button>
+                <button data-conf="clear" style="color:#5a7b9a;justify-content:center;">✕ Clear</button>
+            </div>
+        </div>
+
+        <!-- ─── SHARE CANVAS ─── -->
+        <canvas id="shareCanvas" width="800" height="800"></canvas>
+    </div>
+
+    <!-- ─── CONFETTI CANVAS ─── -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // DATA
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        const PREDICTIONS = [
+            'AirPods 5', 'Foldable iPhone', 'iPhone 18 Pro', 'C2 Modem',
+            'Variable Aperture', 'HomePod mini', 'Ceramic Apple Watch', 'A20 Chip',
+            'Apple TV', 'Touch ID Returns', '$2,249 Starting Price', 'One more thing…',
+            'Apple Park Transition', 'ProMotion Display', 'Always-On Display', 'USB-C',
+            'Spatial Audio', 'AI Features', 'Privacy Focus', 'Environmental Statement',
+            'Designed in California', 'Battery Life Improvement', 'Magical Transition', 'Secret Location'
+        ];
+
+        const PREDICTION_DETAILS = {
+            'AirPods 5': 'Apple has a good track record of releasing new AirPods alongside the iPhone. AirPods 5 could come with updated chips, a heart rate sensor, and improvements to noise cancellation, audio quality, and battery life.',
+            'Foldable iPhone': 'Expected to start between $2,000–$2,500 USD, featuring a book-like design with a 5.5" external display that opens into a nearly creaseless 7.8" inner display. May be called iPhone Ultra.',
+            'iPhone 18 Pro': 'In a shift from Apple’s long-established format, only the Pro lineup (and possibly the foldable) are expected at this event, with standard models arriving in spring 2027.',
+            'C2 Modem': 'Apple’s own cellular modem, following the C1 and C1X. It wouldn’t be surprising if this event brings Apple’s modem to the Pro iPhones. Still may not support mmWave in the US.',
+            'Variable Aperture': 'Rumours suggest a mechanical aperture for the iPhone 18 Pro lineup, allowing physical control of light intake and more natural depth of field. Expected in both Pro models.',
+            'HomePod mini': 'By the time the keynote rolls around, the HomePod mini will have gone 2,156 days without an update. A long-overdue refresh could finally arrive.',
+            'Ceramic Apple Watch': 'Apple is rumoured to be bringing back a ceramic case for the Apple Watch, last seen with the Series 5. A beautiful pearlescent white zirconia case that was incredibly durable and scratch-resistant.',
+            'A20 Chip': 'Pretty much a given that if Apple is releasing a new iPhone, it’s also going to debut a new chip. The A20 Pro is expected to move to 2nm architecture.',
+            'Apple TV': 'The Apple TV has now gone more than 1,400 days without an update. Could be refreshed with updated chips and an improved Siri experience.',
+            'Touch ID Returns': 'With Apple’s upcoming foldable, the company is rumoured to be making a return to Touch ID. Could keep the device thin and provide a consistent unlock method for both displays.',
+            '$2,249 Starting Price': 'Rumours suggest the foldable could start between $2,000 and $2,500. This guess lands right in the middle at $2,249.',
+            'One more thing…': 'With some of the products rumoured to launch at this event, there\'s a chance we might hear the infamous "One more thing…" line used by John Ternus.',
+            'Apple Park Transition': 'At some point, we\'ll transition from one place to the next via a fancy corridor, a tricked-out golf cart, an escape hatch, a portal, or a secret underground tunnel.',
+            'ProMotion Display': 'Likely to appear across the new iPhone lineup, continuing Apple\'s high-refresh-rate display technology.',
+            'Always-On Display': 'Expected to be standard on the new Pro models, building on the feature introduced with the iPhone 14 Pro.',
+            'USB-C': 'Apple continues its transition to USB-C across all devices, with the iPhone 18 Pro lineup expected to feature USB-C ports.',
+            'Spatial Audio': 'Apple continues to push spatial audio across its ecosystem, with new features likely for AirPods and iPhone.',
+            'AI Features': 'With Siri now working incredibly well, this event could showcase new AI-driven features across Apple’s products.',
+            'Privacy Focus': 'Apple consistently highlights privacy as a key differentiator. Expect new privacy features to be announced.',
+            'Environmental Statement': 'Apple typically includes an environmental segment in their keynotes, highlighting their sustainability efforts.',
+            'Designed in California': 'A phrase that often appears in Apple’s marketing materials and keynotes, emphasising their design heritage.',
+            'Battery Life Improvement': 'With rumours of a slightly thicker iPhone, improved vapour chamber, and new chips, better battery life is likely.',
+            'Magical Transition': 'A whimsical transition between segments, often featuring Apple Park or creative cinematography.',
+            'Secret Location': 'The event may feature a secret location accessed via a whimsical transition, adding to the surprise and shine theme.',
+            'Good Morning': 'The free space in the centre of the board, representing the event’s "Good Morning" theme.'
+        };
+
+        const FREE_SPACE = 'Good Morning';
+        const SIDE_QUESTS = [
+            '"Magical"', '"Incredible"', '"Pro"', '"The best we\'ve ever made"',
+            '"We\'ve never done this before"', 'Camera flies through Apple Park',
+            'Dramatic product reveal', 'Product rotates in black void', '"Privacy"',
+            '"AI"', 'Battery-life graph', '"All-day battery"', 'Environmental statement',
+            '"Designed in California"', '"Machine learning"', '"One more thing…"'
+        ];
+
+        const CONF_EMOJI = { definitely: '✅', maybe: '❓', ridiculous: '🤯' };
+        const CONF_CLASS = { definitely: 'confidence-definitely', maybe: 'confidence-maybe', ridiculous: 'confidence-ridiculous' };
+        const CONF_COLOR = { definitely: '#1f8b3a', maybe: '#b06a00', ridiculous: '#8b2f97' };
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // STATE
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        let state = {
+            grid: [],
+            bingos: new Set(),
+            quests: {},
+            eventStart: null,
+            timerInterval: null,
+            phase: 'pre',
+            isLocked: false,
+            firstBingoTime: null,
+            overlayShowing: false,
+            resultsGenerated: false,
+            perfectPredictions: 0,
+            shockHits: 0,
+            misses: 0,
+            announcedCount: 0,
+            activePopupCell: null,
+            isShuffling: false,
+            appleClickCount: 0,
+        };
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // DOM REFS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        const $ = id => document.getElementById(id);
+        const gridEl = $('bingoGrid');
+        const markedCountEl = $('markedCount');
+        const bingoCountEl = $('bingoCount');
+        const pressureBox = $('pressureBox');
+        const phaseBadge = $('phaseBadge');
+        const timerText = $('timerText');
+        const timerDot = $('timerDot');
+        const statMarked = $('statMarked');
+        const statBingos = $('statBingos');
+        const statPerfect = $('statPerfect');
+        const statShock = $('statShock');
+        const statMiss = $('statMiss');
+        const statFirstBingo = $('statFirstBingo');
+        const accuracyDisplay = $('accuracyDisplay');
+        const questList = $('questList');
+        const clicheCount = $('clicheCount');
+        const bingoOverlay = $('bingoOverlay');
+        const bingoSub = $('bingoSub');
+        const bingoDetail = $('bingoDetail');
+        const bingoDismiss = $('bingoDismiss');
+        const resultsModal = $('resultsModal');
+        const resultsGrid = $('resultsGrid');
+        const resultsDetail = $('resultsDetail');
+        const resultsClose = $('resultsClose');
+        const resultsShare = $('resultsShare');
+        const shareBtn = $('shareBtn');
+        const resetBtn = $('resetBtn');
+        const resetAllBtn = $('resetAllBtn');
+        const finishBtn = $('finishBtn');
+        const lockBtn = $('lockBtn');
+        const confidenceProgress = $('confidenceProgress');
+        const progressText = $('progressText');
+        const popup = $('confidencePopup');
+        const popupTitle = $('popupTitle');
+        const popupOptions = $('popupOptions');
+        const shareCanvas = $('shareCanvas');
+        const ctxCanvas = shareCanvas.getContext('2d');
+        const confettiCanvas = $('confetti-canvas');
+        const ctxConfetti = confettiCanvas.getContext('2d');
+        const detailContent = $('detailContent');
+        const readyHint = $('readyHint');
+        const celebrationOverlay = $('celebrationOverlay');
+        const celebrationDismiss = $('celebrationDismiss');
+        const liveStatusCard = $('liveStatusCard');
+        const easterEggOverlay = $('easterEggOverlay');
+        const easterEggDismiss = $('easterEggDismiss');
+
+        const step1Circle = $('step1Circle');
+        const step2Circle = $('step2Circle');
+        const step3Circle = $('step3Circle');
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // HELPERS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function pickN(arr, n) {
+            const copy = [...arr];
+            shuffle(copy);
+            return copy.slice(0, n);
+        }
+
+        function formatTime(sec) {
+            if (sec == null || isNaN(sec)) return '--:--';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function formatTimeHMS(sec) {
+            if (sec == null || isNaN(sec)) return '--:--';
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = Math.floor(sec % 60);
+            if (h > 0) return `${h}h ${m}m ${s}s`;
+            if (m > 0) return `${m}m ${s}s`;
+            return `${s}s`;
+        }
+
+        function getElapsedSeconds() {
+            if (!state.eventStart) return 0;
+            return (Date.now() - state.eventStart.getTime()) / 1000;
+        }
+
+        function getLineKey(type, idx) { return `${type}${idx}`; }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // CARD GENERATION
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function generateCard() {
+            const selected = pickN(PREDICTIONS, 24);
+            const grid = [];
+            let idx = 0;
+            for (let r = 0; r < 5; r++) {
+                const row = [];
+                for (let c = 0; c < 5; c++) {
+                    if (r === 2 && c === 2) {
+                        row.push({ prediction: FREE_SPACE, marked: true, confidence: null, isFree: true, isAnnounced: true });
+                    } else {
+                        row.push({ prediction: selected[idx++], marked: false, confidence: null, isFree: false,
+                            isAnnounced: false });
+                    }
+                }
+                grid.push(row);
+            }
+            return grid;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // BINGO CHECKS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function isCellAnnounced(grid, r, c) {
+            return grid[r] && grid[r][c] && grid[r][c].isAnnounced === true;
+        }
+
+        function checkAllBingos(grid) {
+            const newBingos = new Set();
+            const lines = [];
+            for (let r = 0; r < 5; r++) {
+                let ok = true;
+                for (let c = 0; c < 5; c++) { if (!isCellAnnounced(grid, r, c)) { ok = false; break; } }
+                if (ok) lines.push({ type: 'row', idx: r, cells: Array.from({ length: 5 }, (_, c) => [r, c]) });
+            }
+            for (let c = 0; c < 5; c++) {
+                let ok = true;
+                for (let r = 0; r < 5; r++) { if (!isCellAnnounced(grid, r, c)) { ok = false; break; } }
+                if (ok) lines.push({ type: 'col', idx: c, cells: Array.from({ length: 5 }, (_, r) => [r, c]) });
+            }
+            let ok = true;
+            const diag1 = [];
+            for (let i = 0; i < 5; i++) { if (!isCellAnnounced(grid, i, i)) { ok = false; break; } else diag1.push([i, i]); }
+            if (ok) lines.push({ type: 'diag', idx: 0, cells: diag1 });
+            ok = true;
+            const diag2 = [];
+            for (let i = 0; i < 5; i++) { if (!isCellAnnounced(grid, i, 4 - i)) { ok = false; break; } else diag2.push([i, 4 -
+                    i]); }
+            if (ok) lines.push({ type: 'diag', idx: 1, cells: diag2 });
+            for (const line of lines) {
+                const key = getLineKey(line.type, line.idx);
+                newBingos.add(key);
+            }
+            return newBingos;
+        }
+
+        function getPressureLines(grid) {
+            const allLines = [];
+            for (let r = 0; r < 5; r++) {
+                const cells = [];
+                let announced = 0,
+                    missing = null;
+                for (let c = 0; c < 5; c++) {
+                    cells.push([r, c]);
+                    if (isCellAnnounced(grid, r, c)) announced++;
+                    else missing = [r, c];
+                }
+                if (announced === 4 && missing) allLines.push({ cells, missing });
+            }
+            for (let c = 0; c < 5; c++) {
+                const cells = [];
+                let announced = 0,
+                    missing = null;
+                for (let r = 0; r < 5; r++) {
+                    cells.push([r, c]);
+                    if (isCellAnnounced(grid, r, c)) announced++;
+                    else missing = [r, c];
+                }
+                if (announced === 4 && missing) allLines.push({ cells, missing });
+            }
+            const d1 = [];
+            let m1 = 0,
+                miss1 = null;
+            for (let i = 0; i < 5; i++) {
+                d1.push([i, i]);
+                if (isCellAnnounced(grid, i, i)) m1++;
+                else miss1 = [i, i];
+            }
+            if (m1 === 4 && miss1) allLines.push({ cells: d1, missing: miss1 });
+            const d2 = [];
+            let m2 = 0,
+                miss2 = null;
+            for (let i = 0; i < 5; i++) {
+                d2.push([i, 4 - i]);
+                if (isCellAnnounced(grid, i, 4 - i)) m2++;
+                else miss2 = [i, 4 - i];
+            }
+            if (m2 === 4 && miss2) allLines.push({ cells: d2, missing: miss2 });
+            return allLines;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // EASTER EGG (no visible counter)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function triggerEasterEgg() {
+            easterEggOverlay.classList.add('show');
+        }
+
+        easterEggDismiss.addEventListener('click', () => {
+            easterEggOverlay.classList.remove('show');
+        });
+        easterEggOverlay.addEventListener('click', (e) => {
+            if (e.target === easterEggOverlay) easterEggOverlay.classList.remove('show');
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // RENDER
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function renderGrid(animate = false, callback = null) {
+            const grid = state.grid;
+            gridEl.innerHTML = '';
+            state.appleClickCount = 0;
+
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    const div = document.createElement('div');
+                    div.className = 'cell';
+                    if (cell.isFree) {
+                        div.classList.add('free');
+                        div.classList.add('revealed');
+
+                        const content = document.createElement('div');
+                        content.className = 'free-content';
+
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('viewBox', '0 0 32 32');
+                        svg.setAttribute('class', 'free-apple-svg');
+                        svg.setAttribute('id', 'freeAppleSvg');
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        path.setAttribute('d',
+                            'M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z'
+                        );
+                        svg.appendChild(path);
+                        content.appendChild(svg);
+
+                        const label = document.createElement('span');
+                        label.className = 'free-label';
+                        label.textContent = 'Free Space';
+                        content.appendChild(label);
+
+                        // No counter displayed - completely hidden
+
+                        div.appendChild(content);
+
+                        // Easter egg click handler (no counter, subtle feedback)
+                        div.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            if (state.phase === 'pre' || state.phase === 'live') {
+                                state.appleClickCount++;
+
+                                // Subtle visual feedback: rumble + gentle flash
+                                const svgEl = div.querySelector('.free-apple-svg');
+                                if (svgEl) {
+                                    svgEl.classList.remove('rumble');
+                                    void svgEl.offsetWidth;
+                                    svgEl.classList.add('rumble');
+                                }
+                                div.classList.remove('flash');
+                                void div.offsetWidth;
+                                div.classList.add('flash');
+
+                                // Subtle color shift on the apple
+                                if (svgEl) {
+                                    const brightness = 0.5 + (state.appleClickCount / 20);
+                                    const color = `hsl(210, 30%, ${Math.min(65, 40 + state.appleClickCount * 2)}%)`;
+                                    svgEl.style.fill = color;
+                                    svgEl.style.opacity = 0.5 + (state.appleClickCount / 25);
+                                    setTimeout(() => {
+                                        svgEl.style.fill = '#8a9aaa';
+                                        svgEl.style.opacity = '0.7';
+                                    }, 300);
+                                }
+
+                                if (state.appleClickCount >= 10) {
+                                    triggerEasterEgg();
+                                    state.appleClickCount = 0;
+                                }
+                            }
+                        });
+                    } else {
+                        if (!state.isLocked && cell.confidence) {
+                            div.classList.add(CONF_CLASS[cell.confidence]);
+                        }
+                        if (cell.isAnnounced) {
+                            div.classList.add('announced-hit');
+                        }
+                        if (isCellInAnyBingo(r, c) && cell.isAnnounced) {
+                            div.classList.add('bingo-highlight');
+                        }
+                        const pressureLines = getPressureLines(state.grid);
+                        for (const pl of pressureLines) {
+                            if (pl.missing[0] === r && pl.missing[1] === c) {
+                                div.classList.add('in-line');
+                                break;
+                            }
+                        }
+
+                        const label = document.createElement('span');
+                        label.className = 'label';
+                        label.textContent = cell.prediction;
+                        div.appendChild(label);
+
+                        const badge = document.createElement('span');
+                        badge.className = 'badge';
+                        if (cell.isAnnounced) {
+                            badge.textContent = '✓ Announced';
+                            badge.style.color = '#1f8b3a';
+                            badge.classList.add('show');
+                        } else if (state.isLocked && !cell.isAnnounced) {
+                            badge.textContent = '⏳ Pending';
+                            badge.style.color = '#5a7b9a';
+                            badge.classList.add('show');
+                        } else if (cell.confidence) {
+                            badge.textContent = CONF_EMOJI[cell.confidence] || '';
+                            badge.style.color = CONF_COLOR[cell.confidence] || '#5a7b9a';
+                            badge.classList.add('show');
+                        }
+                        div.appendChild(badge);
+
+                        const ind = document.createElement('span');
+                        ind.className = 'conf-indicator';
+                        if (cell.confidence) {
+                            ind.textContent = CONF_EMOJI[cell.confidence] || '';
+                        } else {
+                            ind.textContent = '⋯';
+                        }
+                        div.appendChild(ind);
+
+                        if (animate) {
+                            div.classList.add('shuffling');
+                            div.style.animationDelay = `${(r * 5 + c) * 35}ms`;
+                        } else {
+                            div.classList.add('revealed');
+                        }
+                    }
+
+                    div.dataset.row = r;
+                    div.dataset.col = c;
+                    if (!cell.isFree) {
+                        div.addEventListener('click', () => handleCellClick(r, c));
+                    }
+                    gridEl.appendChild(div);
+                }
+            }
+
+            if (animate) {
+                state.isShuffling = true;
+                const totalDelay = 24 * 35 + 900 + 200;
+                setTimeout(() => {
+                    const cells = gridEl.querySelectorAll('.cell:not(.free)');
+                    cells.forEach(el => {
+                        el.classList.remove('shuffling');
+                        el.classList.add('revealed');
+                    });
+                    state.isShuffling = false;
+                    if (callback) callback();
+                }, totalDelay);
+            } else {
+                if (callback) callback();
+            }
+
+            updateStats();
+            updatePressure();
+            updateConfidenceProgress();
+            updateStepIndicators();
+            updateLiveStatus();
+        }
+
+        function isCellInAnyBingo(r, c) {
+            for (const key of state.bingos) {
+                const type = key.replace(/[0-9]/g, '');
+                const idx = parseInt(key.replace(/\D/g, ''));
+                if (type === 'row' && r === idx) return true;
+                if (type === 'col' && c === idx) return true;
+                if (type === 'diag' && idx === 0 && r === c) return true;
+                if (type === 'diag' && idx === 1 && r + c === 4) return true;
+            }
+            return false;
+        }
+
+        function updateStats() {
+            const grid = state.grid;
+            let announced = 0,
+                total = 0;
+            let perfect = 0,
+                shock = 0,
+                miss = 0;
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    if (!cell.isFree) {
+                        total++;
+                        if (cell.isAnnounced) {
+                            announced++;
+                            if (cell.confidence === 'definitely') perfect++;
+                            else if (cell.confidence === 'ridiculous') shock++;
+                            else if (cell.confidence === 'maybe') { /* neutral */ } else miss++;
+                        } else {
+                            if (cell.confidence === 'definitely') miss++;
+                        }
+                    }
+                }
+            }
+            state.perfectPredictions = perfect;
+            state.shockHits = shock;
+            state.misses = miss;
+            state.announcedCount = announced;
+
+            markedCountEl.textContent = announced;
+            statMarked.textContent = `${announced}/${total}`;
+            const bingoCount = state.bingos.size;
+            bingoCountEl.textContent = bingoCount;
+            statBingos.textContent = bingoCount;
+
+            statPerfect.textContent = perfect;
+            statShock.textContent = shock;
+            statMiss.textContent = miss;
+
+            if (state.firstBingoTime !== null && state.eventStart) {
+                statFirstBingo.textContent = formatTimeHMS(state.firstBingoTime);
+            } else {
+                statFirstBingo.textContent = '—';
+            }
+
+            const totalConfident = perfect + shock + miss;
+            if (totalConfident > 0) {
+                const acc = Math.round(((perfect + shock) / totalConfident) * 100);
+                accuracyDisplay.textContent = `${acc}%`;
+            } else {
+                accuracyDisplay.textContent = '—';
+            }
+
+            if (state.phase === 'pre') {
+                phaseBadge.textContent = '⏳ Pre-event';
+                phaseBadge.className = 'phase-badge';
+            } else if (state.phase === 'live') {
+                phaseBadge.textContent = '🔴 Live';
+                phaseBadge.className = 'phase-badge live';
+            } else {
+                phaseBadge.textContent = '📋 Post-event';
+                phaseBadge.className = 'phase-badge post';
+            }
+
+            if (state.isLocked) {
+                lockBtn.textContent = '🔒 Locked';
+                lockBtn.classList.add('locked');
+                lockBtn.disabled = true;
+            } else {
+                lockBtn.textContent = '🔒 Lock Predictions';
+                lockBtn.classList.remove('locked');
+                lockBtn.disabled = false;
+            }
+            updateReadyHint();
+            updateLiveStatus();
+        }
+
+        function updatePressure() {
+            const lines = getPressureLines(state.grid);
+            if (state.phase === 'pre' || !state.isLocked) {
+                pressureBox.textContent = '💡 Tap each tile to set your confidence (Definitely / Maybe / Ridiculous).';
+                pressureBox.className = 'pressure-box';
+                return;
+            }
+            if (lines.length === 0) {
+                pressureBox.textContent = '🎯 Keep watching! Mark announcements as they happen.';
+                pressureBox.className = 'pressure-box';
+                return;
+            }
+            const count = lines.length;
+            const names = lines.map(l => {
+                const [r, c] = l.missing;
+                return state.grid[r][c].prediction;
+            });
+            pressureBox.textContent = `🔥 ${count} line${count>1?'s':''} away! Need: ${names.join(', ')}`;
+            pressureBox.className = 'pressure-box active';
+        }
+
+        function updateConfidenceProgress() {
+            const grid = state.grid;
+            let total = 0,
+                set = 0;
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    if (!cell.isFree) {
+                        total++;
+                        if (cell.confidence) set++;
+                    }
+                }
+            }
+            const pct = Math.round((set / total) * 100);
+            confidenceProgress.style.width = `${pct}%`;
+            progressText.textContent = `${set}/${total}`;
+            updateReadyHint();
+        }
+
+        function updateReadyHint() {
+            const grid = state.grid;
+            let total = 0,
+                set = 0;
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    if (!cell.isFree) {
+                        total++;
+                        if (cell.confidence) set++;
+                    }
+                }
+            }
+            const allSet = (set === total && total === 24);
+            if (allSet && !state.isLocked && state.phase === 'pre') {
+                readyHint.classList.add('show');
+                lockBtn.classList.add('ready');
+            } else {
+                readyHint.classList.remove('show');
+                lockBtn.classList.remove('ready');
+            }
+        }
+
+        function updateStepIndicators() {
+            const s1 = step1Circle,
+                s2 = step2Circle,
+                s3 = step3Circle;
+            s1.classList.remove('active', 'done');
+            s2.classList.remove('active', 'done');
+            s3.classList.remove('active', 'done');
+
+            if (state.phase === 'pre') {
+                s1.classList.add('active');
+                if (state.isLocked) s1.classList.add('done');
+            } else if (state.phase === 'live') {
+                s1.classList.add('done');
+                s2.classList.add('active');
+                if (state.resultsGenerated) s2.classList.add('done');
+            } else if (state.phase === 'post') {
+                s1.classList.add('done');
+                s2.classList.add('done');
+                s3.classList.add('active');
+            }
+        }
+
+        function updateLiveStatus() {
+            if (state.phase === 'live' && state.isLocked) {
+                liveStatusCard.classList.add('visible');
+            } else {
+                liveStatusCard.classList.remove('visible');
+            }
+        }
+
+        function renderQuests() {
+            questList.innerHTML = '';
+            let done = 0;
+            for (const q of SIDE_QUESTS) {
+                const el = document.createElement('button');
+                el.className = 'cliche-item';
+                if (state.quests[q]) { el.classList.add('done');
+                    done++; }
+                el.textContent = q;
+                el.addEventListener('click', () => {
+                    if (state.phase === 'post') return;
+                    state.quests[q] = !state.quests[q];
+                    renderQuests();
+                });
+                questList.appendChild(el);
+            }
+            clicheCount.textContent = `${done} / ${SIDE_QUESTS.length}`;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // DETAIL PANEL
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function showDetail(prediction) {
+            const detail = PREDICTION_DETAILS[prediction] || 'No additional details available for this prediction.';
+            detailContent.innerHTML = `
+                <div class="detail-title">${prediction}</div>
+                <div class="detail-text">${detail}</div>
+            `;
+        }
+
+        function clearDetail() {
+            detailContent.innerHTML = `<div class="detail-empty">Tap a prediction to learn more.</div>`;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // INTERACTIONS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function handleCellClick(row, col) {
+            const cell = state.grid[row][col];
+            if (cell.isFree) {
+                showDetail(FREE_SPACE);
+                return;
+            }
+
+            showDetail(cell.prediction);
+
+            if (!state.isLocked) {
+                showPopup(row, col);
+                return;
+            }
+
+            if (state.phase === 'live' && state.isLocked) {
+                cell.isAnnounced = !cell.isAnnounced;
+                if (cell.isAnnounced && state.phase === 'pre') startEvent();
+
+                const newBingos = checkAllBingos(state.grid);
+                const newKeys = new Set();
+                for (const key of newBingos) {
+                    if (!state.bingos.has(key)) newKeys.add(key);
+                }
+                for (const key of newKeys) state.bingos.add(key);
+
+                if (newKeys.size > 0 && state.firstBingoTime === null && state.eventStart) {
+                    state.firstBingoTime = getElapsedSeconds();
+                }
+
+                renderGrid(false);
+
+                if (newKeys.size > 0) {
+                    const lineNames = [];
+                    for (const key of newKeys) {
+                        const type = key.replace(/[0-9]/g, '');
+                        const idx = parseInt(key.replace(/\D/g, ''));
+                        if (type === 'row') lineNames.push(`Row ${idx+1}`);
+                        else if (type === 'col') lineNames.push(`Column ${idx+1}`);
+                        else if (type === 'diag') lineNames.push(`Diagonal ${idx+1}`);
+                    }
+                    bingoSub.textContent = `🎉 ${lineNames.join(', ')} complete!`;
+                    const elapsed = state.eventStart ? formatTimeHMS(getElapsedSeconds()) : '—';
+                    bingoDetail.textContent = `Surprise & Shine · ${elapsed} into the event`;
+                    bingoOverlay.classList.add('show');
+                    state.overlayShowing = true;
+                    triggerConfetti();
+                }
+                updateStats();
+                return;
+            }
+
+            if (state.phase === 'post') {
+                // Already finished
+            }
+        }
+
+        // ─── POPUP ──────────────────────────────────────────────────────────
+
+        function showPopup(row, col) {
+            const cell = state.grid[row][col];
+            popupTitle.textContent = `“${cell.prediction}”`;
+            const cellEl = gridEl.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+            if (!cellEl) return;
+            const rect = cellEl.getBoundingClientRect();
+            let left = rect.left + rect.width / 2 - 90;
+            let top = rect.bottom + 12;
+            if (top + 240 > window.innerHeight) top = rect.top - 240;
+            if (left < 20) left = 20;
+            if (left + 180 > window.innerWidth) left = window.innerWidth - 200;
+            popup.style.left = `${left}px`;
+            popup.style.top = `${top}px`;
+            popup.style.display = 'flex';
+            state.activePopupCell = { row, col };
+
+            const buttons = popupOptions.querySelectorAll('button');
+            buttons.forEach(btn => {
+                const conf = btn.dataset.conf;
+                btn.style.background = 'rgba(255,255,255,0.4)';
+                btn.style.borderColor = 'rgba(0,122,255,0.1)';
+                if (conf === cell.confidence) {
+                    btn.style.background = 'rgba(0,122,255,0.04)';
+                    btn.style.borderColor = 'rgba(0,122,255,0.15)';
+                }
+            });
+        }
+
+        function hidePopup() {
+            popup.style.display = 'none';
+            state.activePopupCell = null;
+        }
+
+        popupOptions.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const conf = btn.dataset.conf;
+            if (!state.activePopupCell) return;
+            const { row, col } = state.activePopupCell;
+            const cell = state.grid[row][col];
+            if (conf === 'clear') {
+                cell.confidence = null;
+            } else {
+                cell.confidence = conf;
+            }
+            hidePopup();
+            renderGrid(false);
+            showDetail(cell.prediction);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!popup.contains(e.target) && !e.target.closest('.cell')) {
+                hidePopup();
+            }
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // LOCK & TIMER
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function lockPredictions() {
+            const grid = state.grid;
+            let allSet = true;
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    if (!cell.isFree && !cell.confidence) { allSet = false; break; }
+                }
+                if (!allSet) break;
+            }
+            if (!allSet) {
+                alert('Please set a confidence level (Definitely / Maybe / Ridiculous) for all 24 predictions before locking!');
+                return;
+            }
+            if (state.isLocked) {
+                alert('Predictions are already locked. Start a new card if you want to change them.');
+                return;
+            }
+            if (state.phase !== 'pre') {
+                alert('The event has already started or finished. Reset the game to start fresh.');
+                return;
+            }
+            state.isLocked = true;
+            startEvent();
+
+            celebrationOverlay.classList.add('show');
+
+            renderGrid(false);
+            updateStats();
+            lockBtn.textContent = '🔒 Locked';
+            lockBtn.classList.add('locked');
+            lockBtn.disabled = true;
+            readyHint.classList.remove('show');
+            lockBtn.classList.remove('ready');
+        }
+
+        celebrationDismiss.addEventListener('click', () => {
+            celebrationOverlay.classList.remove('show');
+        });
+
+        function startEvent() {
+            if (state.phase === 'live') return;
+            state.phase = 'live';
+            state.eventStart = new Date();
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(updateTimer, 200);
+            updateTimer();
+            timerDot.className = 'dot';
+            phaseBadge.textContent = '🔴 Live';
+            phaseBadge.className = 'phase-badge live';
+            renderGrid(false);
+            updateStepIndicators();
+            updateLiveStatus();
+        }
+
+        function updateTimer() {
+            if (!state.eventStart) {
+                timerText.textContent = '--:--';
+                return;
+            }
+            const elapsed = getElapsedSeconds();
+            timerText.textContent = formatTime(elapsed);
+        }
+
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+            timerDot.className = 'dot paused';
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // RESULTS (compact)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function generateResults() {
+            const grid = state.grid;
+            let announced = 0,
+                total = 0;
+            let perfect = 0,
+                shock = 0,
+                miss = 0;
+            const hits = [],
+                misses = [],
+                ridHits = [];
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    if (cell.isFree) continue;
+                    total++;
+                    if (cell.isAnnounced) {
+                        announced++;
+                        if (cell.confidence === 'definitely') perfect++;
+                        else if (cell.confidence === 'ridiculous') { shock++;
+                            ridHits.push(cell.prediction); } else if (cell.confidence === 'maybe') { /* neutral */ } else miss++;
+                        hits.push(cell.prediction);
+                    } else {
+                        if (cell.confidence === 'definitely') miss++;
+                        misses.push(cell.prediction);
+                    }
+                }
+            }
+            const bingoCount = state.bingos.size;
+            const totalConfident = perfect + shock + miss;
+            const accuracy = totalConfident > 0 ? Math.round(((perfect + shock) / totalConfident) * 100) : 0;
+            const firstBingo = state.firstBingoTime !== null ? formatTimeHMS(state.firstBingoTime) : '—';
+            const elapsed = state.eventStart ? formatTimeHMS(getElapsedSeconds()) : '—';
+            const questDone = Object.values(state.quests).filter(Boolean).length;
+
+            let bestCall = '—',
+                bestConf = '';
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = grid[r][c];
+                    if (!cell.isFree && cell.isAnnounced && cell.confidence) {
+                        bestCall = cell.prediction;
+                        bestConf = cell.confidence;
+                        break;
+                    }
+                }
+                if (bestCall !== '—') break;
+            }
+            let worstMiss = misses.length > 0 ? misses[0] : '—';
+            let ridHit = ridHits.length > 0 ? ridHits[0] : '—';
+
+            return {
+                announced,
+                total,
+                bingoCount,
+                accuracy,
+                firstBingo,
+                elapsed,
+                questDone,
+                bestCall,
+                bestConf,
+                worstMiss,
+                ridHit,
+                perfect,
+                shock,
+                miss,
+                totalQuests: SIDE_QUESTS.length,
+            };
+        }
+
+        function finishEvent() {
+            if (state.phase === 'pre') {
+                alert('Event not started yet! Lock your predictions first.');
+                return;
+            }
+            if (state.phase === 'post') {
+                alert('Results already generated!');
+                return;
+            }
+            if (!state.isLocked) {
+                alert('You haven\'t locked your predictions yet. Please lock before finishing.');
+                return;
+            }
+            state.phase = 'post';
+            stopTimer();
+            renderGrid(false);
+            updateStepIndicators();
+            updateLiveStatus();
+            showResults();
+        }
+
+        function showResults() {
+            const data = generateResults();
+            resultsGrid.innerHTML = `
+                <div class="r-item gold"><div class="num">${data.bingoCount}</div><div class="lbl">Bingo Lines</div></div>
+                <div class="r-item green"><div class="num">${data.announced}/${data.total}</div><div class="lbl">Hits</div></div>
+                <div class="r-item purple"><div class="num">${data.accuracy}%</div><div class="lbl">Accuracy</div></div>
+            `;
+
+            resultsDetail.innerHTML = `
+                <div class="detail-item"><span class="dl">✅ Called It</span><span class="dv green">${data.perfect}</span></div>
+                <div class="detail-item"><span class="dl">🤯 Wild Guess</span><span class="dv purple">${data.shock}</span></div>
+                <div class="detail-item"><span class="dl">❌ Wrong Call</span><span class="dv red">${data.miss}</span></div>
+                <div class="detail-item"><span class="dl">⏱️ First Bingo</span><span class="dv gold">${data.firstBingo}</span></div>
+                <div class="detail-item"><span class="dl">🏆 Best Call</span><span class="dv highlight">${data.bestCall} ${data.bestConf ? '('+data.bestConf+')' : ''}</span></div>
+                ${data.ridHit !== '—' ? `<div class="detail-item"><span class="dl">🤯 Shock Hit</span><span class="dv highlight">${data.ridHit}</span></div>` : ''}
+                <div class="detail-item"><span class="dl">🎬 Clichés</span><span class="dv">${data.questDone}/${data.totalQuests}</span></div>
+                <div class="full-width" style="color:${data.bingoCount === 0 ? '#5a7b9a' : data.bingoCount >= 3 ? '#007AFF' : '#2a4a6a'};">
+                    ${data.bingoCount === 0 ? 'Better luck next keynote! 🍎' : data.bingoCount >= 3 ? '🌟 Apple Event Legend! 🌟' : 'Not bad at all! 🎯'}
+                </div>
+            `;
+
+            resultsModal.classList.add('show');
+            state.resultsGenerated = true;
+            updateStats();
+            updateStepIndicators();
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // SHARE - Square image (800x800) with Web Share API
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function generateShareImage() {
+            const data = generateResults();
+            const canvas = shareCanvas;
+            const ctx = canvas.getContext('2d');
+            const w = 800,
+                h = 800;
+
+            const grad = ctx.createRadialGradient(300, 200, 100, 500, 400, 600);
+            grad.addColorStop(0, '#e6f2ff');
+            grad.addColorStop(0.4, '#d0e8ff');
+            grad.addColorStop(0.8, '#b0d4f0');
+            grad.addColorStop(1, '#8ab8e0');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            const glow = ctx.createRadialGradient(600, 600, 100, 600, 600, 500);
+            glow.addColorStop(0, 'rgba(0, 122, 255, 0.04)');
+            glow.addColorStop(1, 'rgba(0, 122, 255, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.shadowColor = 'rgba(0,0,0,0.04)';
+            ctx.shadowBlur = 40;
+            ctx.beginPath();
+            ctx.roundRect(30, 30, w - 60, h - 60, 32);
+            ctx.fillStyle = 'rgba(255,255,255,0.7)';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#003d7a';
+            ctx.font = '700 44px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🍎 Surprise & Shine', w / 2, 90);
+
+            ctx.fillStyle = '#5a7b9a';
+            ctx.font = '500 18px "Inter", sans-serif';
+            ctx.fillText('Apple Event Bingo · 2026', w / 2, 125);
+
+            const stats = [
+                { label: 'Bingo Lines', value: data.bingoCount, color: '#b06a00' },
+                { label: 'Hits', value: `${data.announced}/${data.total}`, color: '#1f8b3a' },
+                { label: 'Accuracy', value: `${data.accuracy}%`, color: '#007AFF' },
+                { label: 'Called It', value: data.perfect, color: '#1f8b3a' },
+                { label: 'Wild Guess', value: data.shock, color: '#8b2f97' },
+                { label: 'Wrong Call', value: data.miss, color: '#d0342c' },
+            ];
+
+            const cols = 3,
+                rows = 2;
+            const boxW = 190,
+                boxH = 85;
+            const startX = (w - (cols * boxW + (cols - 1) * 24)) / 2;
+            const startY = 175;
+            const gapX = 24,
+                gapY = 24;
+
+            stats.forEach((s, i) => {
+                const col = i % cols;
+                const row = Math.floor(i / cols);
+                const cx = startX + col * (boxW + gapX);
+                const cy = startY + row * (boxH + gapY);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.35)';
+                ctx.shadowColor = 'rgba(0,0,0,0.02)';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.roundRect(cx, cy, boxW, boxH, 16);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                ctx.fillStyle = s.color;
+                ctx.font = '700 36px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(s.value, cx + boxW / 2, cy + 44);
+
+                ctx.fillStyle = '#5a7b9a';
+                ctx.font = '500 13px "Inter", sans-serif';
+                ctx.fillText(s.label, cx + boxW / 2, cy + 68);
+            });
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#1e2b3a';
+            ctx.font = '500 17px "Inter", sans-serif';
+            const bestText = `🏆 Best call: ${data.bestCall} ${data.bestConf ? '('+data.bestConf+')' : ''}`;
+            ctx.fillText(bestText, 50, 465);
+
+            if (data.ridHit !== '—') {
+                ctx.fillStyle = '#007AFF';
+                ctx.font = '500 17px "Inter", sans-serif';
+                ctx.fillText(`🤯 Ridiculous hit: ${data.ridHit}`, 50, 500);
+            }
+
+            ctx.fillStyle = '#5a7b9a';
+            ctx.font = '500 15px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`🎬 Clichés: ${data.questDone}/${data.totalQuests}  ·  ⏱️ First Bingo: ${data.firstBingo}`, w / 2, 560);
+
+            ctx.fillStyle = '#2a4a6a';
+            ctx.font = '500 14px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Predictions locked · 24 items · Live event companion', w / 2, 595);
+
+            ctx.fillStyle = '#8ab0d0';
+            ctx.font = '500 13px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('by Neil Bourne-Harris · linkedin.com/in/itneil · github.com/neil-bh', w / 2, h - 40);
+
+            return canvas;
+        }
+
+        function getShareText() {
+            const d = generateResults();
+            const lines = [
+                '🍎 Surprise & Shine · Apple Event Bingo',
+                '',
+                `🏆 Bingo lines: ${d.bingoCount}`,
+                `🎯 Hits: ${d.announced}/${d.total}`,
+                `📊 Accuracy: ${d.accuracy}%`,
+                `✅ Called It: ${d.perfect}`,
+                `🤯 Wild Guess: ${d.shock}`,
+                `❌ Wrong Call: ${d.miss}`,
+                `🎬 Clichés: ${d.questDone}/${d.totalQuests}`,
+                `⏱️ First Bingo: ${d.firstBingo}`,
+                '',
+                `Best call: ${d.bestCall} ${d.bestConf ? '('+d.bestConf+')' : ''}`,
+                d.ridHit !== '—' ? `🤯 Ridiculous hit: ${d.ridHit}` : '',
+                '',
+                '✨ Made by Neil Bourne-Harris',
+                '🔗 linkedin.com/in/itneil',
+                '🔗 github.com/neil-bh',
+            ].filter(Boolean).join('\n');
+            return lines;
+        }
+
+        async function shareResults() {
+            if (state.phase === 'pre') {
+                alert('Finish the event first to generate results!');
+                return;
+            }
+            if (state.phase === 'live') {
+                alert('The event is still live! Finish the event first.');
+                return;
+            }
+
+            const text = getShareText();
+            const canvas = generateShareImage();
+
+            if (navigator.share) {
+                try {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    const file = new File([blob], 'apple-bingo-results.png', { type: 'image/png' });
+                    await navigator.share({
+                        title: '🍎 Surprise & Shine · Apple Event Bingo',
+                        text: text,
+                        files: [file],
+                    });
+                    return;
+                } catch (e) {
+                    console.log('Share cancelled or failed:', e);
+                }
+            }
+
+            const link = document.createElement('a');
+            link.download = 'apple-bingo-results.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('📋 Results copied to clipboard!');
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast('📋 Results copied to clipboard!');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText =
+                'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:#fff;padding:12px 24px;border-radius:40px;font-weight:600;font-size:14px;z-index:999;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // CONFETTI
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        let confettiPieces = [];
+        let confettiAnim = null;
+
+        function triggerConfetti() {
+            const rect = confettiCanvas.getBoundingClientRect();
+            confettiCanvas.width = rect.width * devicePixelRatio;
+            confettiCanvas.height = rect.height * devicePixelRatio;
+            ctxConfetti.scale(devicePixelRatio, devicePixelRatio);
+
+            const colors = ['#ffd700', '#007AFF', '#4cd964', '#66aaff', '#ff9500', '#af52de', '#ff2d55', '#5ac8fa'];
+            const count = 150 + Math.floor(Math.random() * 100);
+            confettiPieces = [];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: Math.random() * rect.width,
+                    y: Math.random() * rect.height - rect.height,
+                    w: 4 + Math.random() * 8,
+                    h: 8 + Math.random() * 12,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: 1.5 + Math.random() * 4,
+                    rot: Math.random() * 360,
+                    rv: (Math.random() - 0.5) * 8,
+                    life: 1,
+                });
+            }
+            if (confettiAnim) cancelAnimationFrame(confettiAnim);
+            animateConfetti(rect.width, rect.height);
+        }
+
+        function animateConfetti(w, h) {
+            ctxConfetti.clearRect(0, 0, w, h);
+            let alive = false;
+            for (const p of confettiPieces) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.rv;
+                p.vy += 0.05;
+                p.life -= 0.002;
+                if (p.life <= 0 || p.y > h + 20) continue;
+                alive = true;
+                ctxConfetti.save();
+                ctxConfetti.translate(p.x, p.y);
+                ctxConfetti.rotate((p.rot * Math.PI) / 180);
+                ctxConfetti.globalAlpha = Math.max(0, p.life);
+                ctxConfetti.fillStyle = p.color;
+                ctxConfetti.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctxConfetti.restore();
+            }
+            if (alive) {
+                confettiAnim = requestAnimationFrame(() => animateConfetti(w, h));
+            } else {
+                ctxConfetti.clearRect(0, 0, w, h);
+                confettiAnim = null;
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            const rect = confettiCanvas.getBoundingClientRect();
+            confettiCanvas.width = rect.width * devicePixelRatio;
+            confettiCanvas.height = rect.height * devicePixelRatio;
+            ctxConfetti.scale(devicePixelRatio, devicePixelRatio);
+        });
+
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                if (r > w / 2) r = w / 2;
+                if (r > h / 2) r = h / 2;
+                this.moveTo(x + r, y);
+                this.arcTo(x + w, y, x + w, y + h, r);
+                this.arcTo(x + w, y + h, x, y + h, r);
+                this.arcTo(x, y + h, x, y, r);
+                this.arcTo(x, y, x + w, y, r);
+                return this;
+            };
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // RESET
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function resetGame(newCard = true) {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            state.bingos = new Set();
+            state.firstBingoTime = null;
+            state.phase = 'pre';
+            state.eventStart = null;
+            state.isLocked = false;
+            state.overlayShowing = false;
+            state.resultsGenerated = false;
+            state.perfectPredictions = 0;
+            state.shockHits = 0;
+            state.misses = 0;
+            state.announcedCount = 0;
+            state.quests = {};
+            state.appleClickCount = 0;
+            for (const q of SIDE_QUESTS) state.quests[q] = false;
+
+            celebrationOverlay.classList.remove('show');
+            easterEggOverlay.classList.remove('show');
+
+            if (newCard) {
+                state.grid = generateCard();
+                renderGrid(true, () => {
+                    clearDetail();
+                });
+            } else {
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 5; c++) {
+                        const cell = state.grid[r][c];
+                        if (!cell.isFree) {
+                            cell.marked = false;
+                            cell.confidence = null;
+                            cell.isAnnounced = false;
+                        }
+                    }
+                }
+                renderGrid(false);
+                clearDetail();
+            }
+
+            timerText.textContent = '--:--';
+            timerDot.className = 'dot idle';
+            phaseBadge.textContent = '⏳ Pre-event';
+            phaseBadge.className = 'phase-badge';
+            lockBtn.textContent = '🔒 Lock Predictions';
+            lockBtn.classList.remove('locked', 'ready');
+            lockBtn.disabled = false;
+            readyHint.classList.remove('show');
+            bingoOverlay.classList.remove('show');
+            resultsModal.classList.remove('show');
+            liveStatusCard.classList.remove('visible');
+            if (confettiAnim) { cancelAnimationFrame(confettiAnim);
+                confettiAnim = null;
+                ctxConfetti.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+            hidePopup();
+            renderQuests();
+            updateStats();
+            updatePressure();
+            updateStepIndicators();
+            updateLiveStatus();
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // INIT
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function init() {
+            state.grid = generateCard();
+            state.quests = {};
+            for (const q of SIDE_QUESTS) state.quests[q] = false;
+
+            renderGrid(true, () => {
+                clearDetail();
+            });
+            renderQuests();
+            updateStats();
+            updatePressure();
+            updateStepIndicators();
+            updateLiveStatus();
+
+            // ─── Event Listeners ───
+            bingoDismiss.addEventListener('click', () => {
+                bingoOverlay.classList.remove('show');
+                state.overlayShowing = false;
+            });
+            bingoOverlay.addEventListener('click', (e) => {
+                if (e.target === bingoOverlay) {
+                    bingoOverlay.classList.remove('show');
+                    state.overlayShowing = false;
+                }
+            });
+
+            resultsClose.addEventListener('click', () => resultsModal.classList.remove('show'));
+            resultsModal.addEventListener('click', (e) => {
+                if (e.target === resultsModal) resultsModal.classList.remove('show');
+            });
+
+            shareBtn.addEventListener('click', shareResults);
+            resultsShare.addEventListener('click', shareResults);
+            finishBtn.addEventListener('click', finishEvent);
+            lockBtn.addEventListener('click', lockPredictions);
+
+            resetBtn.addEventListener('click', () => resetGame(true));
+            resetAllBtn.addEventListener('click', () => {
+                if (confirm('Reset everything? Your progress will be lost.')) resetGame(true);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    bingoOverlay.classList.remove('show');
+                    resultsModal.classList.remove('show');
+                    hidePopup();
+                    celebrationOverlay.classList.remove('show');
+                    easterEggOverlay.classList.remove('show');
+                }
+                if ((e.key === 'b' || e.key === 'B') && state.overlayShowing) {
+                    bingoOverlay.classList.remove('show');
+                    state.overlayShowing = false;
+                }
+            });
+
+            console.log('🍎 Surprise & Shine · Apple Event Bingo loaded');
+            console.log('📌 Step 1: Tap each tile to set confidence (Definitely / Maybe / Ridiculous)');
+            console.log('📌 Lock predictions to start the event timer.');
+            console.log('📌 Step 2: Tap tiles to mark them as announced during the event.');
+            console.log('📌 Step 3: Finish event and share your results!');
+            console.log('🔍 Easter egg: tap the centre apple 10 times for a surprise!');
+        }
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            init();
+        } else {
+            document.addEventListener('DOMContentLoaded', init);
+        }
+    </script>
+
+</body>
+</html>
