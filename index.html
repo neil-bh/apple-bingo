@@ -3,30 +3,25 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    
-    <!-- ─── PRIMARY META TAGS ─── -->
+
     <title>Surprise & Shine · Apple Event Bingo</title>
     <meta name="title" content="Surprise & Shine · Apple Event Bingo" />
     <meta name="description" content="Play Apple Event Bingo while watching the keynote! 24 predictions, live marking, and shareable results." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23007AFF' d='M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z'/></svg>" />
 
-    <!-- ─── OPEN GRAPH / FACEBOOK ─── -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://neil-bh.github.io/apple-bingo/" />
     <meta property="og:title" content="Surprise & Shine · Apple Event Bingo" />
     <meta property="og:description" content="Play Apple Event Bingo while watching the keynote! 24 predictions, live marking, and shareable results." />
-    <!-- ⚠️ UPLOAD apple-bingo-preview.png (800x800) to your repo root, or change the URL below -->
     <meta property="og:image" content="https://neil-bh.github.io/apple-bingo/apple-bingo-preview.png" />
 
-    <!-- ─── TWITTER ─── -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://neil-bh.github.io/apple-bingo/" />
     <meta property="twitter:title" content="Surprise & Shine · Apple Event Bingo" />
     <meta property="twitter:description" content="Play Apple Event Bingo while watching the keynote! 24 predictions, live marking, and shareable results." />
-    <!-- ⚠️ UPLOAD apple-bingo-preview.png (800x800) to your repo root, or change the URL below -->
     <meta property="twitter:image" content="https://neil-bh.github.io/apple-bingo/apple-bingo-preview.png" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
     <script data-goatcounter="https://apple-bingo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <style>
         /* ──────────── RESET & BASE ──────────── */
@@ -92,6 +87,43 @@
             z-index: 0;
         }
 
+        /* ──────────── STEP GLOW ──────────── */
+        @keyframes stepGlowPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.15), 0 0 0 0 rgba(0, 122, 255, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 30px 8px rgba(0, 122, 255, 0.12), 0 0 60px 20px rgba(0, 122, 255, 0.04);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.15), 0 0 0 0 rgba(0, 122, 255, 0.05);
+            }
+        }
+        @keyframes stepGlowPulseGold {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.2), 0 0 0 0 rgba(255, 215, 0, 0.06);
+            }
+            50% {
+                box-shadow: 0 0 30px 10px rgba(255, 215, 0, 0.15), 0 0 60px 25px rgba(255, 215, 0, 0.05);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.2), 0 0 0 0 rgba(255, 215, 0, 0.06);
+            }
+        }
+
+        .step-glow {
+            animation: stepGlowPulse 2.2s ease-in-out infinite;
+            border-radius: 28px;
+            position: relative;
+            transition: box-shadow 0.4s ease;
+        }
+        .step-glow-gold {
+            animation: stepGlowPulseGold 2.2s ease-in-out infinite;
+            border-radius: 28px;
+            position: relative;
+            transition: box-shadow 0.4s ease;
+        }
+
         /* ──────────── EVENT BANNER ──────────── */
         .event-banner {
             background: linear-gradient(135deg, #003d7a, #007AFF);
@@ -103,6 +135,7 @@
             z-index: 2;
             box-shadow: 0 8px 30px rgba(0, 122, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
         }
         .event-banner .banner-title {
             font-size: 20px;
@@ -111,7 +144,15 @@
             margin-bottom: 6px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .event-banner .banner-title .logo-svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+            flex-shrink: 0;
         }
         .event-banner .banner-date {
             font-size: 14px;
@@ -122,10 +163,11 @@
         .event-banner .banner-details {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px 40px;
+            gap: 12px 24px;
             font-size: 13px;
             opacity: 0.85;
             line-height: 1.5;
+            justify-content: center;
         }
         .event-banner .banner-details .label {
             font-weight: 600;
@@ -135,6 +177,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 4px 16px;
+            justify-content: center;
         }
         .event-banner .banner-details .time-block span {
             white-space: nowrap;
@@ -161,8 +204,9 @@
             }
             .event-banner .banner-details {
                 font-size: 12px;
-                gap: 10px;
+                gap: 8px;
                 flex-direction: column;
+                align-items: center;
             }
             .event-banner .banner-details .time-block {
                 gap: 2px 12px;
@@ -243,53 +287,19 @@
         .header {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
             margin-bottom: 22px;
             position: relative;
             z-index: 2;
-        }
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .logo-svg {
-            width: 36px;
-            height: 36px;
-            fill: #1e2b3a;
-            transition: transform 0.3s ease;
-            flex-shrink: 0;
-        }
-        .logo-svg:hover {
-            transform: scale(1.05);
-        }
-        .title-group {
-            display: flex;
-            flex-direction: column;
-        }
-        .title {
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: -0.4px;
-            background: linear-gradient(135deg, #003d7a, #007AFF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-        }
-        .subtitle {
-            font-size: 12px;
-            font-weight: 600;
-            color: #5a7b9a;
-            letter-spacing: 1px;
-            text-transform: uppercase;
         }
         .header-right {
             display: flex;
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
+            width: 100%;
+            justify-content: flex-end;
         }
         .timer-badge {
             font-size: 14px;
@@ -364,100 +374,40 @@
             border-color: rgba(255, 149, 0, 0.1);
         }
 
-        /* ──────────── CELEBRATION OVERLAY ──────────── */
-        .celebration-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 300;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.8s ease;
-            padding: 20px;
-        }
-        .celebration-overlay.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .celebration-content {
-            text-align: center;
-            animation: celebration-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            transform: scale(0.5);
-            opacity: 0;
-        }
-        @keyframes celebration-pop {
-            0% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-        .celebration-content .emoji-big {
-            font-size: 80px;
-            display: block;
-            margin-bottom: 16px;
-            animation: float 2s ease-in-out infinite;
-        }
-        .celebration-content h1 {
-            font-size: 48px;
-            font-weight: 800;
-            color: #fff;
-            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-            letter-spacing: -0.5px;
-        }
-        .celebration-content p {
-            font-size: 18px;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 8px;
-            font-weight: 500;
-        }
-        .celebration-content .btn {
-            margin-top: 28px;
-            background: #fff;
-            color: #007AFF;
-            border: none;
-            padding: 14px 40px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-        }
-
         /* ──────────── PRE-GAME PROMPT ──────────── */
         .pre-game-prompt {
             background: rgba(255, 255, 255, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.8);
             border-radius: 24px;
-            padding: 16px 24px;
+            padding: 20px 24px;
             margin-bottom: 24px;
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            text-align: center;
             gap: 16px;
             position: relative;
             z-index: 2;
             backdrop-filter: blur(4px);
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
         }
         .pre-game-prompt .message {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: center;
+            gap: 8px 12px;
             font-weight: 500;
             font-size: 14px;
             color: #1e2b3a;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .pre-game-prompt .message .labels-wrap {
+            display: inline-flex;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            justify-content: center;
             flex-wrap: wrap;
         }
         .pre-game-prompt .message .highlight {
@@ -468,13 +418,17 @@
             display: flex;
             align-items: center;
             gap: 16px;
+            width: 100%;
+            max-width: 450px;
+            justify-content: center;
         }
         .pre-game-prompt .progress-bar-bg {
-            width: 160px;
+            flex: 1;
             height: 6px;
             background: rgba(0, 122, 255, 0.1);
             border-radius: 10px;
             overflow: hidden;
+            min-width: 80px;
         }
         .pre-game-prompt .progress-bar-fill {
             height: 100%;
@@ -493,7 +447,8 @@
             background: #007AFF;
             color: #fff;
             border: none;
-            padding: 10px 28px;
+            padding: 10px 32px;
+            min-width: 180px;
             border-radius: 60px;
             font-weight: 700;
             font-size: 14px;
@@ -536,7 +491,6 @@
             font-size: 12px;
             font-weight: 600;
             color: #007AFF;
-            margin-left: 4px;
             opacity: 0;
             transition: opacity 0.4s ease;
         }
@@ -553,11 +507,14 @@
             z-index: 2;
         }
 
-        /* ──────────── BINGO BOARD ──────────── */
+        /* ──────────── BOARD SECTION (Step 2 glow target) ──────────── */
         .board-section {
             display: flex;
             flex-direction: column;
             gap: 16px;
+            padding: 4px;
+            border-radius: 28px;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
         }
         .board-header {
             display: flex;
@@ -944,7 +901,7 @@
             padding: 20px 0;
         }
 
-        /* ──────────── SIDE PANEL (Stats) ──────────── */
+        /* ──────────── SIDE PANEL ──────────── */
         .side-panel {
             display: flex;
             flex-direction: column;
@@ -1171,6 +1128,9 @@
             justify-content: center;
             position: relative;
             z-index: 2;
+            padding: 4px;
+            border-radius: 28px;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
         }
         .btn {
             padding: 12px 28px;
@@ -1222,7 +1182,6 @@
             box-shadow: none !important;
         }
 
-        /* ─── SHARE PAGE BUTTON ─── */
         .share-page-btn {
             background: #007AFF;
             color: #fff;
@@ -1658,7 +1617,6 @@
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
-            /* Step labels visible on tablets */
             .step-item .step-label {
                 font-size: 11px;
             }
@@ -1668,22 +1626,14 @@
             .step-connector {
                 flex: 0 0 20px;
             }
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-            .header-right {
-                width: 100%;
-                justify-content: space-between;
-            }
             .pre-game-prompt {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
+                padding: 16px 18px;
             }
             .pre-game-prompt .progress-wrap {
-                justify-content: center;
+                max-width: 100%;
+            }
+            .btn-lock {
+                min-width: 150px;
             }
             .bingo-grid {
                 max-width: 440px;
@@ -1717,7 +1667,7 @@
             }
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 900px) {
             .app {
                 padding: 14px 12px 20px;
                 border-radius: 32px;
@@ -1734,110 +1684,122 @@
                 padding: 4px 12px;
             }
             .pre-game-prompt {
-                padding: 12px 14px;
+                padding: 14px 16px;
                 border-radius: 18px;
             }
             .pre-game-prompt .message {
                 font-size: 12px;
                 justify-content: center;
             }
-            .pre-game-prompt .progress-bar-bg {
-                width: 100px;
+            .pre-game-prompt .progress-wrap {
+                max-width: 100%;
             }
             .btn-lock {
                 font-size: 12px;
                 padding: 8px 18px;
+                min-width: 130px;
             }
             .bingo-grid {
                 max-width: 100%;
-                gap: 4px;
+                gap: 5px;
+                aspect-ratio: auto;
+                grid-auto-rows: 1fr;
             }
             .cell {
-                min-height: 52px;
-                font-size: 8px;
-                padding: 4px 2px;
-                border-radius: 12px;
+                min-height: 68px;
+                font-size: 13px;
+                font-weight: 700;
+                padding: 6px 3px;
+                border-radius: 14px;
+                aspect-ratio: 1 / 1.15;
+                background: rgba(255, 255, 255, 0.75);
+                border-color: rgba(255, 255, 255, 0.9);
             }
             .cell .label {
-                font-size: 7.5px;
+                font-size: 13px;
+                font-weight: 700;
+                line-height: 1.3;
+                color: #1e2b3a;
             }
             .cell .badge {
-                font-size: 6px;
+                font-size: 9px;
+                font-weight: 700;
                 margin-top: 2px;
             }
             .cell .conf-indicator {
-                font-size: 8px;
-                top: 2px;
+                font-size: 11px;
+                top: 3px;
                 right: 4px;
             }
             .free-apple-svg {
-                width: 20px;
-                height: 20px;
+                width: 28px;
+                height: 28px;
             }
             .cell.free .free-label {
-                font-size: 6px;
+                font-size: 8px;
+                font-weight: 700;
             }
             .board-header h2 {
-                font-size: 13px;
+                font-size: 14px;
             }
             .board-header .stats {
-                font-size: 10px;
+                font-size: 11px;
                 gap: 8px;
             }
             .board-header .stats span {
                 padding: 2px 10px;
             }
             .btn {
-                font-size: 11px;
+                font-size: 12px;
                 padding: 10px 16px;
             }
             .share-page-btn {
-                font-size: 11px;
+                font-size: 12px;
                 padding: 10px 16px;
             }
             .detail-panel {
-                min-height: 110px;
+                min-height: 120px;
                 padding: 14px 14px;
                 border-radius: 20px;
             }
             .detail-panel .detail-content {
-                font-size: 12px;
-                max-height: 120px;
+                font-size: 13px;
+                max-height: 140px;
             }
             .detail-panel .detail-content .detail-title {
-                font-size: 13px;
+                font-size: 14px;
             }
             .detail-panel .detail-content .detail-text {
-                font-size: 12px;
+                font-size: 13px;
             }
             .panel-card {
                 padding: 12px 14px;
                 border-radius: 20px;
             }
             .stat-row {
-                font-size: 12px;
+                font-size: 13px;
                 padding: 3px 0;
             }
             .stat-row .label {
-                font-size: 11px;
+                font-size: 12px;
             }
             .stat-row .value {
-                font-size: 12px;
+                font-size: 13px;
             }
             .cliches-section .header-cliches h3 {
-                font-size: 12px;
+                font-size: 13px;
             }
             .cliche-item {
-                font-size: 10px;
+                font-size: 11px;
                 padding: 4px 12px;
             }
             .social-links {
-                font-size: 11px;
+                font-size: 12px;
                 gap: 4px;
             }
             .social-links .icon {
-                width: 14px;
-                height: 14px;
+                width: 16px;
+                height: 16px;
             }
             .overlay .big {
                 font-size: 48px;
@@ -1849,7 +1811,7 @@
                 font-size: 12px;
             }
             .results-grid .r-item .num {
-                font-size: 16px;
+                font-size: 18px;
             }
             .results-detail {
                 grid-template-columns: 1fr;
@@ -1860,7 +1822,7 @@
                 border-radius: 32px;
             }
             .results-content h2 {
-                font-size: 18px;
+                font-size: 20px;
             }
             .celebration-content h1 {
                 font-size: 32px;
@@ -1871,12 +1833,11 @@
             .celebration-content p {
                 font-size: 15px;
             }
-            /* Hide subtext on very small screens to save space */
             .step-item .step-label small {
                 display: none;
             }
             .step-item .step-label {
-                font-size: 10px;
+                font-size: 11px;
             }
         }
 
@@ -1886,41 +1847,43 @@
                 border-radius: 24px;
             }
             .cell {
-                min-height: 44px;
-                font-size: 7px;
-                padding: 3px 1px;
-                border-radius: 10px;
+                min-height: 60px;
+                font-size: 12px;
+                padding: 4px 2px;
+                border-radius: 12px;
+                aspect-ratio: 1 / 1.15;
             }
             .cell .label {
-                font-size: 6.5px;
+                font-size: 12px;
+                font-weight: 700;
             }
             .cell .badge {
-                font-size: 5px;
+                font-size: 8px;
                 margin-top: 1px;
             }
             .free-apple-svg {
-                width: 16px;
-                height: 16px;
+                width: 24px;
+                height: 24px;
             }
             .cell.free .free-label {
-                font-size: 5px;
+                font-size: 7px;
             }
             .bingo-grid {
-                gap: 3px;
+                gap: 4px;
             }
             .pre-game-prompt .progress-bar-bg {
                 width: 70px;
             }
             .btn {
-                font-size: 10px;
+                font-size: 11px;
                 padding: 8px 12px;
             }
             .share-page-btn {
-                font-size: 10px;
+                font-size: 11px;
                 padding: 8px 12px;
             }
             .title {
-                font-size: 15px;
+                font-size: 16px;
             }
             .timer-badge {
                 font-size: 10px;
@@ -1931,12 +1894,91 @@
                 padding: 2px 10px;
             }
             .results-grid .r-item .num {
-                font-size: 14px;
+                font-size: 16px;
             }
             .results-modal {
                 padding: 16px 10px 20px;
                 border-radius: 24px;
             }
+        }
+
+        /* ─── FIX: celebration overlay ─── */
+        .celebration-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            padding: 20px;
+            width: 100vw;
+            height: 100vh;
+        }
+        .celebration-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .celebration-content {
+            text-align: center;
+            animation: celebration-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform: scale(0.5);
+            opacity: 0;
+            max-width: 600px;
+            width: 100%;
+        }
+        @keyframes celebration-pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .celebration-content .emoji-big {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 16px;
+            animation: float 2s ease-in-out infinite;
+        }
+        .celebration-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+        .celebration-content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .celebration-content .btn {
+            margin-top: 28px;
+            background: #fff;
+            color: #007AFF;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .celebration-content .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
         }
     </style>
 </head>
@@ -1973,10 +2015,31 @@
     </div>
 
     <div class="app" id="app">
+        <!-- ─── STEP INDICATOR ─── -->
+        <div class="step-indicator">
+            <div class="step-item" id="step1">
+                <div class="circle active" id="step1Circle">1</div>
+                <div class="step-label">Pre-Event <small>Set your 24 predictions</small></div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step2">
+                <div class="circle" id="step2Circle">2</div>
+                <div class="step-label">Live <small>Watch &amp; mark</small></div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step3">
+                <div class="circle" id="step3Circle">3</div>
+                <div class="step-label">Share <small>Celebrate &amp; share</small></div>
+            </div>
+        </div>
+
         <!-- ─── EVENT BANNER ─── -->
         <div class="event-banner">
             <div class="banner-title">
-                Surprise &amp; Shine · Apple Event 2026
+                <svg class="logo-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z"/>
+                </svg>
+                <span>Surprise &amp; Shine · Apple Event 2026</span>
             </div>
             <div class="banner-date">
                 📅 Wednesday, September 9, 2026 · 10:00 a.m. PT / 1:00 p.m. ET / 6:00 p.m. BST
@@ -1996,35 +2059,8 @@
             </div>
         </div>
 
-        <!-- ─── STEP INDICATOR ─── -->
-        <div class="step-indicator">
-            <div class="step-item" id="step1">
-                <div class="circle active" id="step1Circle">1</div>
-                <div class="step-label">Pre-Event <small>Set your 24 predictions</small></div>
-            </div>
-            <div class="step-connector"></div>
-            <div class="step-item" id="step2">
-                <div class="circle" id="step2Circle">2</div>
-                <div class="step-label">Live <small>Watch &amp; mark</small></div>
-            </div>
-            <div class="step-connector"></div>
-            <div class="step-item" id="step3">
-                <div class="circle" id="step3Circle">3</div>
-                <div class="step-label">Share <small>Celebrate &amp; share</small></div>
-            </div>
-        </div>
-
         <!-- ─── HEADER ─── -->
         <header class="header">
-            <div class="logo-area">
-                <svg class="logo-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20.411 5.79c0.98-1.14 1.576-2.634 1.576-4.267 0-0.183-0.007-0.364-0.022-0.542l0.002 0.023c-1.769 0.18-3.314 1.019-4.407 2.264l-0.007 0.008c-0.997 1.107-1.607 2.579-1.607 4.194 0 0.157 0.006 0.314 0.017 0.468l-0.001-0.021c0.017 0 0.037 0 0.058 0 1.774 0 3.356-0.826 4.381-2.115l0.009-0.011zM16.19 9.622c-1.185 0-3.018-1.347-4.949-1.3-2.661 0.073-4.959 1.558-6.18 3.73l-0.019 0.037c-2.646 4.592-0.682 11.375 1.898 15.108 1.266 1.817 2.759 3.861 4.739 3.798 1.899-0.081 2.612-1.233 4.917-1.233 2.288 0 2.937 1.233 4.949 1.185 2.046-0.032 3.344-1.849 4.594-3.684 0.848-1.227 1.554-2.641 2.044-4.152l0.032-0.115c-2.38-1.033-4.016-3.359-4.024-6.068v-0.001c0.023-2.406 1.304-4.507 3.216-5.68l0.029-0.017c-1.24-1.741-3.221-2.884-5.473-2.969l-0.013-0c-2.499-0.195-4.592 1.362-5.761 1.362z"/>
-                </svg>
-                <div class="title-group">
-                    <span class="title">Surprise &amp; Shine</span>
-                    <span class="subtitle">Apple Event Bingo · 2026</span>
-                </div>
-            </div>
             <div class="header-right">
                 <span class="phase-badge" id="phaseBadge">⏳ Pre-event</span>
                 <div class="timer-badge" id="timerDisplay">
@@ -2034,12 +2070,12 @@
             </div>
         </header>
 
-        <!-- ─── PRE-GAME PROMPT ─── -->
+        <!-- ─── PRE-GAME PROMPT (Step 1 glow target) ─── -->
         <div class="pre-game-prompt" id="preGamePrompt">
             <div class="message" id="preGameMessage">
                 <span>🎯</span>
                 <span><strong>Step 1:</strong> Tap each of the <span class="highlight">24 predictions</span> below to set your confidence:</span>
-                <span style="display:inline-flex;gap:8px;font-size:12px;font-weight:600;">
+                <span class="labels-wrap">
                     <span style="color:#1f8b3a;">Definitely</span>
                     <span style="color:#b06a00;">Maybe</span>
                     <span style="color:#8b2f97;">Ridiculous</span>
@@ -2057,8 +2093,8 @@
 
         <!-- ─── MAIN GRID ─── -->
         <div class="main-grid">
-            <!-- Board -->
-            <section class="board-section">
+            <!-- Board (Step 2 glow target) -->
+            <section class="board-section" id="boardSection">
                 <div class="board-header">
                     <h2>📋 Your Card</h2>
                     <div class="stats">
@@ -2119,13 +2155,13 @@
         <div class="cliches-section">
             <div class="header-cliches">
                 <h3>🎬 Keynote Clichés <span style="font-weight:400;font-size:12px;color:#5a7b9a;">(tap to spot)</span></h3>
-                <span class="count-badge" id="clicheCount">0 / 16</span>
+                <span class="count-badge" id="clicheCount">0 / 20</span>
             </div>
             <div class="cliches-scroll" id="questList"></div>
         </div>
 
-        <!-- ─── ACTIONS ─── -->
-        <div class="actions">
+        <!-- ─── ACTIONS (Step 3 glow target) ─── -->
+        <div class="actions" id="actionsContainer">
             <button class="btn primary" id="finishBtn">📋 Finish Event</button>
             <button class="btn gold" id="shareBtn">📤 Share Results</button>
             <button class="btn" id="resetBtn">🔄 New Card</button>
@@ -2154,8 +2190,8 @@
 
         <!-- ─── DISCLAIMER ─── -->
         <div class="disclaimer">
-            This site has no affiliation, endorsement, or official relationship with Apple Inc. 
-            All Apple-related trademarks, product names, and logos are the property of Apple Inc. 
+            This site has no affiliation, endorsement, or official relationship with Apple Inc.
+            All Apple-related trademarks, product names, and logos are the property of Apple Inc.
             and are used here for descriptive and informational purposes only.
         </div>
 
@@ -2239,12 +2275,15 @@
         };
 
         const FREE_SPACE = 'Good Morning';
+
         const SIDE_QUESTS = [
             '"Magical"', '"Incredible"', '"Pro"', '"The best we\'ve ever made"',
             '"We\'ve never done this before"', 'Camera flies through Apple Park',
             'Dramatic product reveal', 'Product rotates in black void', '"Privacy"',
             '"AI"', 'Battery-life graph', '"All-day battery"', 'Environmental statement',
-            '"Designed in California"', '"Machine learning"', '"One more thing…"'
+            '"Designed in California"', '"Machine learning"', '"One more thing…"',
+            '"Up To…"', '"Compared to the M3"', '"This is what we like to call…"',
+            '"by 2030"', '"Coming this fall"'
         ];
 
         const CONF_EMOJI = { definitely: '✅', maybe: '❓', ridiculous: '🤯' };
@@ -2331,6 +2370,11 @@
         const step1Circle = $('step1Circle');
         const step2Circle = $('step2Circle');
         const step3Circle = $('step3Circle');
+
+        // ─── Step glow targets ───
+        const preGamePrompt = $('preGamePrompt');
+        const boardSection = $('boardSection');
+        const actionsContainer = $('actionsContainer');
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // HELPERS
@@ -2480,19 +2524,38 @@
         }
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        // EASTER EGG
+        // STEP GLOW MANAGEMENT
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-        function triggerEasterEgg() {
-            easterEggOverlay.classList.add('show');
-        }
+        function updateStepGlow() {
+            // Remove all step-glow classes first
+            preGamePrompt.classList.remove('step-glow', 'step-glow-gold');
+            boardSection.classList.remove('step-glow', 'step-glow-gold');
+            actionsContainer.classList.remove('step-glow', 'step-glow-gold');
 
-        easterEggDismiss.addEventListener('click', () => {
-            easterEggOverlay.classList.remove('show');
-        });
-        easterEggOverlay.addEventListener('click', (e) => {
-            if (e.target === easterEggOverlay) easterEggOverlay.classList.remove('show');
-        });
+            // Step 1: Pre-event, not yet locked
+            if (state.phase === 'pre' && !state.isLocked) {
+                preGamePrompt.classList.add('step-glow');
+                return;
+            }
+
+            // Step 2: Live, locked
+            if (state.phase === 'live' && state.isLocked) {
+                boardSection.classList.add('step-glow');
+                return;
+            }
+
+            // Step 3: Post-event (finished)
+            if (state.phase === 'post') {
+                actionsContainer.classList.add('step-glow-gold');
+                return;
+            }
+
+            // Fallback: if pre but locked (shouldn't happen often)
+            if (state.phase === 'pre' && state.isLocked) {
+                boardSection.classList.add('step-glow');
+            }
+        }
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // RENDER
@@ -2533,7 +2596,6 @@
 
                         div.appendChild(content);
 
-                        // Easter egg click handler
                         div.addEventListener('click', (e) => {
                             e.stopPropagation();
                             if (state.phase === 'pre' || state.phase === 'live') {
@@ -2550,7 +2612,8 @@
                                 div.classList.add('flash');
 
                                 if (svgEl) {
-                                    const color = `hsl(210, 30%, ${Math.min(65, 40 + state.appleClickCount * 2)}%)`;
+                                    const color =
+                                    `hsl(210, 30%, ${Math.min(65, 40 + state.appleClickCount * 2)}%)`;
                                     svgEl.style.fill = color;
                                     svgEl.style.opacity = 0.5 + (state.appleClickCount / 25);
                                     setTimeout(() => {
@@ -2652,6 +2715,7 @@
             updateConfidenceProgress();
             updateStepIndicators();
             updateLiveStatus();
+            updateStepGlow();
         }
 
         function isCellInAnyBingo(r, c) {
@@ -2740,6 +2804,7 @@
             }
             updateReadyHint();
             updateLiveStatus();
+            updateStepGlow();
         }
 
         function updatePressure() {
@@ -3030,6 +3095,8 @@
 
         celebrationDismiss.addEventListener('click', () => {
             celebrationOverlay.classList.remove('show');
+            // After celebration dismissed, ensure Step 2 glow is active
+            updateStepGlow();
         });
 
         function startEvent() {
@@ -3045,6 +3112,7 @@
             renderGrid(false);
             updateStepIndicators();
             updateLiveStatus();
+            updateStepGlow();
         }
 
         function updateTimer() {
@@ -3155,6 +3223,7 @@
             renderGrid(false);
             updateStepIndicators();
             updateLiveStatus();
+            updateStepGlow();
             showResults();
         }
 
@@ -3183,6 +3252,7 @@
             state.resultsGenerated = true;
             updateStats();
             updateStepIndicators();
+            updateStepGlow();
         }
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -3519,7 +3589,6 @@
             state.misses = 0;
             state.announcedCount = 0;
             state.quests = {};
-            state.appleClickCount = 0;
             for (const q of SIDE_QUESTS) state.quests[q] = false;
 
             celebrationOverlay.classList.remove('show');
@@ -3565,7 +3634,23 @@
             updatePressure();
             updateStepIndicators();
             updateLiveStatus();
+            updateStepGlow();
         }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // EASTER EGG
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+        function triggerEasterEgg() {
+            easterEggOverlay.classList.add('show');
+        }
+
+        easterEggDismiss.addEventListener('click', () => {
+            easterEggOverlay.classList.remove('show');
+        });
+        easterEggOverlay.addEventListener('click', (e) => {
+            if (e.target === easterEggOverlay) easterEggOverlay.classList.remove('show');
+        });
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // INIT
@@ -3584,6 +3669,7 @@
             updatePressure();
             updateStepIndicators();
             updateLiveStatus();
+            updateStepGlow();
 
             // ─── Event Listeners ───
             bingoDismiss.addEventListener('click', () => {
