@@ -1,19 +1,22 @@
-# 🍎 Surprise & Shine · Apple Event Bingo
-
 <div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+  <img src="docs/images/banner-light.svg" alt="Apple Event Bingo: a bingo grid tile beside the name, and a card with a row of three marked squares" width="880">
+</picture>
+
+**Turn the Apple keynote into an interactive game: 24 predictions, live marking and shareable results.**
+
+**[Play the game](https://neil-bh.github.io/apple-bingo/)**
+
+[Features](#-features) &nbsp;|&nbsp;
+[How to play](#%EF%B8%8F-how-to-play) &nbsp;|&nbsp;
+[Original concept](#-original-concept) &nbsp;|&nbsp;
+[Contribute](#-contributing-and-community)
 
 ![Preview](apple-bingo-preview.png)
 
-**Turn the Apple keynote into an interactive game.**  
-24 predictions · Live marking · Shareable results
-
-[![Play the game](https://img.shields.io/badge/🔗_Play_Live-007AFF?style=for-the-badge&logo=githubpages&logoColor=white)](https://neil-bh.github.io/apple-bingo/)
-[![Status](https://img.shields.io/badge/status-ready-brightgreen?style=for-the-badge)](https://neil-bh.github.io/apple-bingo/)
-[![Made with love](https://img.shields.io/badge/made_with-%E2%9D%A4%EF%B8%8F-ff69b4?style=for-the-badge)](https://github.com/neil-bh)
-
 </div>
-
----
 
 ## 📖 About
 
@@ -29,7 +32,7 @@ Set your confidence on 24 predictions before the event, then mark them live as A
 
 🔗 **[https://neil-bh.github.io/apple-bingo/](https://neil-bh.github.io/apple-bingo/)**
 
-Perfect for watching alongside the keynote on **September 9, 2026** at **10:00 a.m. PT / 1:00 p.m. ET / 6:00 p.m. BST**.
+Built for the Apple keynote on **September 9, 2026** at **10:00 a.m. PT / 1:00 p.m. ET / 6:00 p.m. BST**.
 
 ---
 
@@ -94,8 +97,9 @@ All game mechanics, visual design, and interactive features were developed indep
 ```text
 apple-bingo/
 ├── index.html               # Full game (single‑page app)
-├── apple-bingo-preview.png  # Social preview image (800×800)
-└── README.md                # This file
+├── apple-bingo-preview.png  # Preview image of the game (800×800)
+├── docs/images/             # README banner and the repository social preview
+└── README.md                # This file (plus the usual community files)
 ```
 
 ---
@@ -112,6 +116,15 @@ apple-bingo/
 
 This site has **no affiliation, endorsement, or official relationship with Apple Inc.**  
 All Apple-related trademarks, product names, and logos are the property of Apple Inc. and are used here for descriptive and informational purposes only.
+
+---
+
+## 🤝 Contributing and community
+
+Fixes and clearer wording are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Questions and ideas go to
+[Discussions](https://github.com/neil-bh/apple-bingo/discussions), bugs to [Issues](https://github.com/neil-bh/apple-bingo/issues/new/choose), and security problems to
+[SECURITY.md](SECURITY.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md); [SUPPORT.md](SUPPORT.md)
+says where to get help.
 
 ---
 
